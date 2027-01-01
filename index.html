@@ -295,8 +295,8 @@
             <span
               id="careerWarnings"
               class="text-xs tracking-tighter"
-              title="Advertências"
-              >⚪⚪⚪</span
+              title="Vidas restantes"
+              >❤️❤️❤️</span
             >
           </div>
         </div>
@@ -512,55 +512,252 @@
           </div>
         </section>
 
-        <!-- 1. ONBOARDING -->
+        <!-- 1. ONBOARDING / COMO JOGAR -->
         <section id="viewIntro" class="view hidden">
           <div
-            class="atelier-card max-w-4xl mx-auto p-6 sm:p-10"
+            class="atelier-card max-w-5xl mx-auto p-6 sm:p-10 space-y-8"
             data-spotlight
           >
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <span class="spec-pill">Onboarding • v2</span>
-              <span class="text-xs font-mono text-stone-600"
-                >ID ativo: <strong id="introUserId">—</strong></span
+            <div
+              class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-900/10 pb-5"
+            >
+              <div class="space-y-1">
+                <span class="spec-pill">Manual de Regras • v2</span>
+                <h1
+                  class="font-serif text-3xl sm:text-4xl font-bold text-stone-950"
+                >
+                  Como funciona a sua jornada até o CRC
+                </h1>
+                <p class="text-stone-600 text-sm sm:text-base max-w-2xl">
+                  Cada ciclo reúne <strong>4 atividades</strong> com questões
+                  sorteadas sem repetição imediata. Você
+                  <strong>não perde vida por matéria</strong>: o veredito de
+                  promoção, manutenção ou demissão sai apenas na
+                  <strong>Avaliação do Ciclo</strong> ao fechar 4/4.
+                </p>
+              </div>
+              <span class="text-xs font-mono text-stone-600">
+                ID ativo: <strong id="introUserId">—</strong>
+              </span>
+            </div>
+
+            <!-- Objetivo e regra de negócio de cada fase -->
+            <div class="space-y-3">
+              <h2 class="font-serif text-xl font-bold text-stone-950">
+                1. Objetivo e regra de negócio de cada fase
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="surface-tile space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-stone-950"
+                      >🏢 Fase 1 — Escritório (Casos)</span
+                    >
+                    <span class="spec-pill">10 questões • Corte 60%</span>
+                  </div>
+                  <p class="text-stone-600">
+                    <strong>Objetivo:</strong> consolidar CPCs, NBCs e
+                    lançamentos por disciplina.
+                  </p>
+                  <p class="text-stone-600">
+                    <strong>O que fazer:</strong> responda 10 casos sorteados
+                    (com 50/50 e Dica disponíveis). Falhas vão para o Caderno de
+                    Erros, mas não descontam vidas.
+                  </p>
+                </div>
+
+                <div class="surface-tile space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-stone-950"
+                      >⚡ Fase 2 — Treino Rápido</span
+                    >
+                    <span class="spec-pill">10 questões • Corte 60%</span>
+                  </div>
+                  <p class="text-stone-600">
+                    <strong>Objetivo:</strong> treinar agilidade e leitura de
+                    banca sem perder precisão.
+                  </p>
+                  <p class="text-stone-600">
+                    <strong>O que fazer:</strong> conclua a rodada sorteada na
+                    trilha (liberada após 60% em um caso no Modo Trilha, ou
+                    livre no Modo Livre).
+                  </p>
+                </div>
+
+                <div class="surface-tile space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-stone-950"
+                      >🗂️ Fase 3 — Modo Projeto</span
+                    >
+                    <span class="spec-pill">Dossiê • Corte 60%</span>
+                  </div>
+                  <p class="text-stone-600">
+                    <strong>Objetivo:</strong> aplicar visão contábil integrada
+                    (débito, crédito e conciliação).
+                  </p>
+                  <p class="text-stone-600">
+                    <strong>O que fazer:</strong> preencha contrapartidas,
+                    marque o checklist técnico e registre a entrega do dossiê
+                    para avançar no ciclo.
+                  </p>
+                </div>
+
+                <div class="surface-tile space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-stone-950"
+                      >🎯 Fase 4 — Simulado CRC</span
+                    >
+                    <span class="spec-pill">10, 25 ou 50q • Corte 50%</span>
+                  </div>
+                  <p class="text-stone-600">
+                    <strong>Objetivo:</strong> simular resistência de prova sem
+                    apoios (sem 50/50 nem Dica).
+                  </p>
+                  <p class="text-stone-600">
+                    <strong>O que fazer:</strong> escolha o tamanho (50 completo
+                    como destaque, 25 ou 10) com embaralhamento Fisher-Yates e
+                    feche o ciclo para liberar a Avaliação.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Regras de promoção, manutenção, demissão, game over e vitória -->
+            <div class="space-y-3">
+              <h2 class="font-serif text-xl font-bold text-stone-950">
+                2. Regras de promoção, manutenção, demissão e fim de jogo
+              </h2>
+              <div
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs"
               >
+                <div class="surface-tile border-rose-500/40">
+                  <div class="font-mono font-bold text-rose-700">&lt; 40%</div>
+                  <div class="font-bold text-stone-950 mt-0.5">Demitido</div>
+                  <p class="text-stone-600 mt-1">
+                    Perde 1 vida ❤️ no fim do ciclo.
+                  </p>
+                </div>
+                <div class="surface-tile border-amber-500/40">
+                  <div class="font-mono font-bold text-amber-700">
+                    40% – 55%
+                  </div>
+                  <div class="font-bold text-stone-950 mt-0.5">
+                    Mantém no cargo
+                  </div>
+                  <p class="text-stone-600 mt-1">
+                    Sem promoção e sem perda de vida.
+                  </p>
+                </div>
+                <div class="surface-tile border-emerald-600/40">
+                  <div class="font-mono font-bold text-emerald-800">
+                    55% – 65%
+                  </div>
+                  <div class="font-bold text-stone-950 mt-0.5">
+                    Promovido (+1)
+                  </div>
+                  <p class="text-stone-600 mt-1">Sobe 1 nível na escada.</p>
+                </div>
+                <div class="surface-tile border-emerald-600/40">
+                  <div class="font-mono font-bold text-emerald-800">
+                    65% – 75%
+                  </div>
+                  <div class="font-bold text-stone-950 mt-0.5">
+                    Promovido (+2)
+                  </div>
+                  <p class="text-stone-600 mt-1">Sobe 2 níveis na escada.</p>
+                </div>
+                <div class="surface-tile border-amber-500/60">
+                  <div class="font-mono font-bold text-amber-700">&ge; 75%</div>
+                  <div class="font-bold text-stone-950 mt-0.5">
+                    Promovido (+3)
+                  </div>
+                  <p class="text-stone-600 mt-1">
+                    Sobe até 3 níveis por ciclo.
+                  </p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                <div class="surface-tile">
+                  <strong class="text-rose-700"
+                    >💀 Game Over (3/3 demissões):</strong
+                  >
+                  <span class="text-stone-600">
+                    ao zerar as 3 vidas acumuladas por demissão em ciclos, a
+                    carreira reinicia do zero em
+                    <strong>Estagiário</strong>.
+                  </span>
+                </div>
+                <div class="surface-tile">
+                  <strong class="text-emerald-800"
+                    >🏆 Vitória (Fim do Jogo):</strong
+                  >
+                  <span class="text-stone-600">
+                    alcançar <strong>Diretor / Sócio</strong> conclui a jornada
+                    com opção de iniciar nova carreira.
+                  </span>
+                </div>
+              </div>
             </div>
-            <h1 class="font-serif text-3xl font-bold text-stone-950">
-              Como funciona a sua jornada até o CRC
-            </h1>
-            <p class="text-stone-600 mt-2 text-sm sm:text-base">
-              Na execução de <strong>exercícios e simulados</strong>, as regras
-              ficam em selos discretos — e a avaliação final sai após as 4
-              atividades do ciclo.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-7 text-sm">
-              <div class="surface-tile">
-                <div class="font-bold">🏢 Escritório</div>
-                <p class="text-stone-600 mt-1">
-                  5 questões por setor com power-ups. Corte da trilha:
-                  <strong>60%</strong>.
-                </p>
-              </div>
-              <div class="surface-tile">
-                <div class="font-bold">⚡ Treino Rápido</div>
-                <p class="text-stone-600 mt-1">
-                  Ordem exata exigida. Corte: <strong>60%</strong>.
-                </p>
-              </div>
-              <div class="surface-tile">
-                <div class="font-bold">🗂️ Modo Projeto</div>
-                <p class="text-stone-600 mt-1">
-                  Dossiês interdisciplinares. Corte: <strong>60%</strong>.
-                </p>
-              </div>
-              <div class="surface-tile">
-                <div class="font-bold">🎯 Simulado CRC</div>
-                <p class="text-stone-600 mt-1">
-                  Sem power-ups. Corte oficial: <strong>50%</strong> (meta:
-                  <strong>70%</strong>).
-                </p>
+
+            <!-- Escada completa de 11 carreiras -->
+            <div class="space-y-3">
+              <h2 class="font-serif text-xl font-bold text-stone-950">
+                3. Escada completa de carreiras (11 níveis)
+              </h2>
+              <div
+                class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs font-mono"
+              >
+                <div class="surface-tile flex items-center justify-between">
+                  <span>01. Estagiário</span
+                  ><span class="text-stone-500">0 XP</span>
+                </div>
+                <div class="surface-tile flex items-center justify-between">
+                  <span>02. Assistente</span
+                  ><span class="text-stone-500">100 XP</span>
+                </div>
+                <div class="surface-tile flex items-center justify-between">
+                  <span>03. Analista I</span
+                  ><span class="text-stone-500">250 XP</span>
+                </div>
+                <div class="surface-tile flex items-center justify-between">
+                  <span>04. Analista II</span
+                  ><span class="text-stone-500">450 XP</span>
+                </div>
+                <div class="surface-tile flex items-center justify-between">
+                  <span>05. Analista III</span
+                  ><span class="text-stone-500">700 XP</span>
+                </div>
+                <div class="surface-tile flex items-center justify-between">
+                  <span>06. Especialista I</span
+                  ><span class="text-stone-500">1.000 XP</span>
+                </div>
+                <div class="surface-tile flex items-center justify-between">
+                  <span>07. Especialista II</span
+                  ><span class="text-stone-500">1.350 XP</span>
+                </div>
+                <div class="surface-tile flex items-center justify-between">
+                  <span>08. Coordenador</span
+                  ><span class="text-stone-500">1.750 XP</span>
+                </div>
+                <div class="surface-tile flex items-center justify-between">
+                  <span>09. Gerente</span
+                  ><span class="text-stone-500">2.250 XP</span>
+                </div>
+                <div class="surface-tile flex items-center justify-between">
+                  <span>10. Head</span
+                  ><span class="text-stone-500">2.850 XP</span>
+                </div>
+                <div
+                  class="surface-tile flex items-center justify-between sm:col-span-2 lg:col-span-2 border-amber-500/50"
+                >
+                  <span class="font-bold text-emerald-800"
+                    >11. Diretor / Sócio (Vitória)</span
+                  >
+                  <span class="text-amber-700 font-bold">3.600 XP</span>
+                </div>
               </div>
             </div>
-            <div class="mt-8 flex justify-end">
+
+            <div class="pt-2 flex justify-end">
               <button
                 id="btnStartJourney"
                 class="btn-primary px-7 py-3 w-full sm:w-auto"
@@ -688,7 +885,7 @@
               <span
                 id="quizProgressLabel"
                 class="text-xs sm:text-sm font-mono font-semibold text-stone-700"
-                >Questão 1/5</span
+                >Questão 1/10</span
               >
             </div>
             <div
@@ -697,7 +894,7 @@
               <div
                 id="quizProgressBar"
                 class="bg-amber-500 h-full rounded-full transition-all duration-300"
-                style="width: 20%"
+                style="width: 10%"
               ></div>
             </div>
 
@@ -708,7 +905,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span id="quizSubjectTag" class="spec-pill">Disciplina</span>
                   <span id="quizSpecBadge" class="spec-pill"
-                    >Corte 60% • Gabarito estrito</span
+                    >Corte 60% • Sem perda de vida por matéria</span
                   >
                 </div>
                 <div id="quizPowerups" class="flex flex-wrap gap-2">
@@ -768,7 +965,7 @@
               <div class="surface-tile">
                 <div class="text-[11px] font-mono text-stone-500">Acertos</div>
                 <div id="resultScore" class="text-lg font-bold font-mono">
-                  0/5
+                  0/10
                 </div>
               </div>
               <div class="surface-tile">
@@ -781,11 +978,9 @@
                 </div>
               </div>
               <div class="surface-tile">
-                <div class="text-[11px] font-mono text-stone-500">
-                  Advertências
-                </div>
+                <div class="text-[11px] font-mono text-stone-500">Vidas</div>
                 <div id="resultWarn" class="text-lg font-bold font-mono">
-                  0/3
+                  3/3 ❤️
                 </div>
               </div>
             </div>
@@ -816,10 +1011,12 @@
                   ⚡ Treino Rápido
                 </h2>
                 <p class="text-sm text-stone-600">
-                  Fixação rápida com +15 XP por acerto.
+                  Fixação rápida com 10 questões sorteadas e +15 XP por acerto.
                 </p>
               </div>
-              <span class="spec-pill">Corte 60% • Ordem exata exigida</span>
+              <span class="spec-pill"
+                >Corte 60% • Sem perda de vida por fase</span
+              >
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <button

@@ -9,6 +9,7 @@ const RULES = {
   simuladoPassPct: 50,
   simuladoTargetPct: 70,
   simuladoXpCap: 180,
+  phaseQuestionCount: 10,
   maxRoleJumpPerSession: 3,
   maxWarnings: 3,
   bankTargetCount: 500,
@@ -32,7 +33,7 @@ const ROLES = [
   { code: "coordenador", name: "Coordenador", minXp: 1750 },
   { code: "gerente", name: "Gerente", minXp: 2250 },
   { code: "head", name: "Head", minXp: 2850 },
-  { code: "socio_diretor", name: "Sócio / Diretor", minXp: 3600 },
+  { code: "socio_diretor", name: "Diretor / Sócio", minXp: 3600 },
 ];
 
 const SUBJECTS = [

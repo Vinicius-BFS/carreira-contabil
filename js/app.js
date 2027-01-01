@@ -22,13 +22,42 @@ function shuffleArray(items) {
   return arr;
 }
 
+function getQuestionKey(q) {
+  return String(q.questionSk || q.id || "");
+}
+
+function pickRandomQuestions(pool, count, seenIds = []) {
+  const seenSet = new Set((seenIds || []).map(String));
+  const unseen = shuffleArray(
+    pool.filter((q) => !seenSet.has(getQuestionKey(q))),
+  );
+  const seen = shuffleArray(pool.filter((q) => seenSet.has(getQuestionKey(q))));
+  const ordered = [...unseen, ...seen];
+  const picked = ordered.slice(0, Math.min(count, ordered.length));
+
+  // Se esgotamos o banco inteiro, reinicia o histórico de vistas mantendo o sorteio atual
+  if (unseen.length < count && pool.length > 0) {
+    state.seenQuestionIds = picked.map(getQuestionKey).filter(Boolean);
+  } else {
+    const nextSeen = new Set(seenSet);
+    picked.forEach((q) => {
+      const k = getQuestionKey(q);
+      if (k) nextSeen.add(k);
+    });
+    state.seenQuestionIds = Array.from(nextSeen);
+  }
+
+  return picked;
+}
+
 function defaultState() {
   return {
     xp: 0,
     lastRoleIndex: 0,
     lastDailyBonusDate: null,
     streak: 0,
-    warnings: 0,
+    warnings: 0, // 0..3 demissões no ciclo de carreira
+    gameStatus: "playing", // "playing" | "gameover" | "victory"
     introSeen: false,
     mode: "trail",
     bySubject: {},
@@ -39,8 +68,10 @@ function defaultState() {
     completedProjects: [],
     reviewList: [],
     customQuestions: [],
+    seenQuestionIds: [],
     prefs: { theme: "light", font: "md", reducedMotion: false },
     cycleNum: 1,
+    evaluatedCycles: [],
     sessionId: crypto.randomUUID(),
     cycleActivities: {
       case: false,
@@ -62,7 +93,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+  showToast._t = setTimeout(() => el.classList.add("hidden"), 3400);
 }
 
 function getRoleIndex(xp) {
@@ -88,13 +119,21 @@ function applyXpWithGuards(
     rawNextRoleIdx > prevRoleIdx + RULES.maxRoleJumpPerSession &&
     ROLES[prevRoleIdx + 1]
   ) {
-    state.xp = ROLES[prevRoleIdx + 1].minXp - 1;
+    const maxIdx = Math.min(
+      ROLES.length - 1,
+      prevRoleIdx + RULES.maxRoleJumpPerSession,
+    );
+    const nextLimit = ROLES[maxIdx + 1]?.minXp;
+    state.xp = nextLimit ? nextLimit - 1 : rawNextXp;
     cappedByRole = true;
   } else {
     state.xp = rawNextXp;
   }
 
   state.lastRoleIndex = getRoleIndex(state.xp);
+  if (state.lastRoleIndex >= ROLES.length - 1) {
+    state.gameStatus = "victory";
+  }
   return { earned, cappedByRole, source };
 }
 
@@ -161,9 +200,12 @@ function updateHud() {
     : " (MAX)";
   document.getElementById("careerBar").style.width = `${pct}%`;
   document.getElementById("badgeStreak").textContent = `🔥 ${state.streak}`;
+  const remainingLives = Math.max(0, RULES.maxWarnings - (state.warnings || 0));
   document.getElementById("careerWarnings").textContent =
-    "🔴".repeat(state.warnings) +
-    "⚪".repeat(Math.max(0, RULES.maxWarnings - state.warnings));
+    "❤️".repeat(remainingLives) +
+    "🖤".repeat(Math.max(0, RULES.maxWarnings - remainingLives));
+  document.getElementById("careerWarnings").title =
+    `Vidas restantes: ${remainingLives}/${RULES.maxWarnings} (demissões: ${state.warnings || 0})`;
 
   const badge = document.getElementById("reviewBadge");
   const count = state.reviewList.length;
@@ -223,6 +265,30 @@ async function persistState() {
   await salvarProgressoNuvem(currentUserId, state);
 }
 
+async function resetCareerToStart(
+  reasonToast = "Carreira reiniciada no cargo de Estagiário.",
+) {
+  const keepPrefs = state?.prefs || {
+    theme: "light",
+    font: "md",
+    reducedMotion: false,
+  };
+  const keepCustom = state?.customQuestions || [];
+  state = {
+    ...defaultState(),
+    introSeen: true,
+    prefs: keepPrefs,
+    customQuestions: keepCustom,
+    sessionId: crypto.randomUUID(),
+  };
+  await persistState();
+  applyPrefs();
+  updateHud();
+  renderHome();
+  switchView("viewHome", "tabEscritorio");
+  showToast(reasonToast);
+}
+
 function generateIdCode() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let suffix = "";
@@ -266,6 +332,12 @@ async function enterAppWithUser(userId) {
     cycleAttempts: Array.isArray(merged.cycleAttempts)
       ? merged.cycleAttempts
       : [],
+    evaluatedCycles: Array.isArray(merged.evaluatedCycles)
+      ? merged.evaluatedCycles
+      : [],
+    seenQuestionIds: Array.isArray(merged.seenQuestionIds)
+      ? merged.seenQuestionIds
+      : [],
     completedProjects: Array.isArray(merged.completedProjects)
       ? merged.completedProjects
       : [],
@@ -287,6 +359,12 @@ async function enterAppWithUser(userId) {
 
   if (!state.introSeen) {
     switchView("viewIntro");
+  } else if (
+    state.gameStatus === "gameover" ||
+    state.gameStatus === "victory"
+  ) {
+    await renderEvaluation();
+    switchView("viewEvaluation", "tabEvaluation");
   } else {
     renderHome();
     switchView("viewHome", "tabEscritorio");
@@ -349,7 +427,7 @@ function renderPhaseMap() {
         <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-300">Mapa da Trilha</span>
         <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">Progressão até a Aprovação</h2>
       </div>
-      <span class="text-xs font-mono text-stone-300">Sem flexibilização de banca</span>
+      <span class="text-xs font-mono text-stone-300">${RULES.phaseQuestionCount} questões por fase • Vida só na demissão</span>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
       ${steps
@@ -412,13 +490,14 @@ function renderSubjectsGrid() {
   const allQ = getAllQuestions();
   grid.innerHTML = SUBJECTS.map((sub) => {
     const count = allQ.filter((q) => q.subjectId === sub.id).length;
+    const phaseCount = Math.min(count, RULES.phaseQuestionCount);
     const best = state.bestCasePct?.[sub.id] || 0;
     return `
       <div class="atelier-card p-5 flex flex-col justify-between gap-4" data-spotlight>
         <div>
           <div class="flex items-center justify-between text-xs font-mono text-stone-500 mb-2">
             <span>${sub.level}</span>
-            <span class="count-pill">${formatQuestionCount(count)}</span>
+            <span class="count-pill">${formatQuestionCount(phaseCount)} / ${count} no banco</span>
           </div>
           <div class="text-2xl mb-1">${sub.icon}</div>
           <h3 class="font-serif text-lg font-bold text-stone-950">${sub.name}</h3>
@@ -453,18 +532,21 @@ function renderHome() {
 function openBriefing(subjectId) {
   const sub = SUBJECTS.find((s) => s.id === subjectId);
   if (!sub) return;
-  const pool = shuffleArray(
-    getAllQuestions().filter((q) => q.subjectId === subjectId),
-  );
+  const pool = getAllQuestions().filter((q) => q.subjectId === subjectId);
   if (!pool.length) {
     showToast("Nenhuma questão ativa encontrada para este setor.");
     return;
   }
 
+  const questions = pickRandomQuestions(
+    pool,
+    RULES.phaseQuestionCount,
+    state.seenQuestionIds,
+  );
   quizSession = {
     subjectId,
     isSimulado: false,
-    questions: pool.slice(0, 5),
+    questions,
     index: 0,
     correct: 0,
     answers: {},
@@ -477,7 +559,7 @@ function openBriefing(subjectId) {
   document.getElementById("briefingCards").innerHTML = `
     <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Questões</div><div class="font-bold">${quizSession.questions.length}</div></div>
     <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Corte Trilha</div><div class="font-bold">${RULES.trailPassPct}%</div></div>
-    <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Critério</div><div class="font-bold">Gabarito estrito</div></div>
+    <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Vida</div><div class="font-bold">Só na demissão</div></div>
   `;
   switchView("viewBriefing");
 }
@@ -496,7 +578,7 @@ function renderQuizQuestion() {
     `${q.topic || q.subjectId} • ${q.difficulty}`;
   document.getElementById("quizSpecBadge").textContent = quizSession.isSimulado
     ? `Corte ${RULES.simuladoPassPct}% • Meta ${RULES.simuladoTargetPct}% • Sem power-ups`
-    : `Corte ${RULES.trailPassPct}% • Gabarito estrito`;
+    : `Corte ${RULES.trailPassPct}% • Sem perda de vida por matéria`;
   document
     .getElementById("quizPowerups")
     ?.classList.toggle("hidden", quizSession.isSimulado);
@@ -532,7 +614,7 @@ function renderQuizQuestion() {
     fb.innerHTML = `
       <div class="surface-tile ${ok ? "border-emerald-600/40" : "border-rose-500/40"}">
         <div class="font-bold text-sm">${ok ? "✅ Resposta registrada" : "❌ Registrada no Caderno de Erros"}</div>
-        <p class="text-xs text-stone-600 mt-1">Parecer consolidado e promoção saem na Avaliação após as 4 atividades.</p>
+        <p class="text-xs text-stone-600 mt-1">Parecer e possível demissão/promoção saem na Avaliação após as 4 atividades.</p>
       </div>
     `;
     nextBtn.textContent =
@@ -604,6 +686,7 @@ async function finishQuiz() {
     source: quizSession.isSimulado ? "simulado" : "case",
   });
 
+  // Sem perda de vida por matéria: vidas só são descontadas na demissão ao final do ciclo
   state.cycleActivities = state.cycleActivities || {
     case: false,
     drill: false,
@@ -619,52 +702,48 @@ async function finishQuiz() {
       pct,
     );
     state.cycleActivities.case = true;
-    if (!passed) {
-      state.warnings += 1;
-      if (state.warnings >= RULES.maxWarnings) state.warnings = 0;
-    }
   }
 
   await persistState();
   updateHud();
 
+  const remainingLives = Math.max(0, RULES.maxWarnings - (state.warnings || 0));
   document.getElementById("resultEmoji").textContent = passed ? "🏆" : "📌";
   document.getElementById("resultTitle").textContent = passed
     ? "Etapa Concluída"
-    : "Abaixo do Corte";
+    : "Abaixo do Corte (Sem Perda de Vida)";
   document.getElementById("resultSubtitle").textContent =
     `Aproveitamento: ${pct}% (corte ${cutoff}%)`;
   document.getElementById("resultScore").textContent =
     `${quizSession.correct}/${total}`;
   document.getElementById("resultXp").textContent = `+${xpResult.earned}`;
   document.getElementById("resultWarn").textContent =
-    `${state.warnings}/${RULES.maxWarnings}`;
+    `${remainingLives}/${RULES.maxWarnings} ❤️`;
   document.getElementById("resultMessage").textContent =
-    "Atividade registrada no ciclo. O parecer final e a decisão de promoção ficam na aba Avaliação após concluir as 4 atividades.";
+    "Nenhuma vida foi descontada por esta matéria. A avaliação de demissão ou promoção ocorre apenas ao concluir as 4 atividades do ciclo.";
 
   switchView("viewResult");
 }
 
 function startDrillSession(type) {
-  const pool = shuffleArray(getAllQuestions());
+  const pool = getAllQuestions();
   if (!pool.length) return showToast("Sem questões ativas no banco.");
-  drillSession = {
-    type,
-    drillId: `drill_${type}`,
-    items: pool.slice(0, 6),
-    idx: 0,
-    correct: 0,
-  };
+  const items = pickRandomQuestions(
+    pool,
+    RULES.phaseQuestionCount,
+    state.seenQuestionIds,
+  );
+  drillSession = { type, drillId: `drill_${type}`, items, idx: 0, correct: 0 };
   document.getElementById("drillMenu").classList.add("hidden");
   const arena = document.getElementById("drillArena");
   arena.classList.remove("hidden");
   arena.innerHTML = `
     <div class="atelier-card p-6 space-y-4" data-spotlight>
       <div class="flex items-center justify-between">
-        <span class="spec-pill">Corte 60% • Sem XP por clique</span>
+        <span class="spec-pill">${items.length} questões sorteadas • Sem perda de vida</span>
         <button type="button" id="btnDrillExit" class="btn-ghost text-xs">← Voltar</button>
       </div>
-      <p class="font-medium">${drillSession.items[0].text}</p>
+      <p class="font-medium">${items[0].text}</p>
       <button type="button" id="btnDrillFinish" class="btn-primary">Concluir Treino do Ciclo</button>
     </div>
   `;
@@ -762,7 +841,7 @@ function renderSimulado() {
       quizSession = {
         subjectId: null,
         isSimulado: true,
-        questions: shuffleArray(pool).slice(0, size),
+        questions: pickRandomQuestions(pool, size, state.seenQuestionIds),
         index: 0,
         correct: 0,
         answers: {},
@@ -925,11 +1004,50 @@ async function renderEvaluation() {
   const el = document.getElementById("evaluationContainer");
   if (!el) return;
 
+  if (state.gameStatus === "gameover") {
+    el.innerHTML = `
+      <div class="atelier-card p-6 sm:p-8 space-y-4 border-rose-500/50" data-spotlight>
+        <span class="count-pill">GAME OVER • 3/3 DEMISSÕES</span>
+        <h2 class="font-serif text-2xl font-bold text-rose-700">Fim da Linha — Vidas Esgotadas</h2>
+        <p class="text-sm text-stone-700">Você acumulou 3 demissões ao final dos ciclos. Reinicie a carreira para voltar ao cargo de <strong>Estagiário</strong>.</p>
+        <button type="button" id="btnGameOverRestart" class="btn-primary">Reiniciar Carreira (Estagiário)</button>
+      </div>
+    `;
+    document
+      .getElementById("btnGameOverRestart")
+      ?.addEventListener("click", () =>
+        resetCareerToStart("Nova carreira iniciada como Estagiário."),
+      );
+    return;
+  }
+
+  if (
+    state.gameStatus === "victory" ||
+    getRoleIndex(state.xp) >= ROLES.length - 1
+  ) {
+    state.gameStatus = "victory";
+    await persistState();
+    el.innerHTML = `
+      <div class="atelier-card p-6 sm:p-8 space-y-4 border-amber-500/60" data-spotlight>
+        <span class="count-pill">VITÓRIA • FIM DO JOGO</span>
+        <h2 class="font-serif text-2xl font-bold text-emerald-800">Parabéns — Você alcançou Diretor / Sócio!</h2>
+        <p class="text-sm text-stone-700">Jornada concluída com <strong>${state.xp} XP</strong> no ciclo ${state.cycleNum || 1}.</p>
+        <button type="button" id="btnVictoryNewCareer" class="btn-primary">Iniciar Nova Carreira</button>
+      </div>
+    `;
+    document
+      .getElementById("btnVictoryNewCareer")
+      ?.addEventListener("click", () =>
+        resetCareerToStart("Nova carreira iniciada do zero."),
+      );
+    return;
+  }
+
   if (doneCount < 4) {
     el.innerHTML = `
       <div class="atelier-card p-6 sm:p-8 space-y-4" data-spotlight>
         <h2 class="font-serif text-2xl font-bold">Avaliação de Desempenho</h2>
-        <p class="text-sm text-stone-600">Conclua as 4 atividades do ciclo (${doneCount}/4 concluídas) para liberar o parecer e a decisão de promoção.</p>
+        <p class="text-sm text-stone-600">Conclua as 4 atividades do ciclo (${doneCount}/4 concluídas) para liberar o parecer e a decisão de promoção ou demissão.</p>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
           <div class="surface-tile">${acts.case ? "✅" : "⏳"} Escritório</div>
           <div class="surface-tile">${acts.drill ? "✅" : "⏳"} Treino Rápido</div>
@@ -941,7 +1059,8 @@ async function renderEvaluation() {
     return;
   }
 
-  const rpcEval = await avaliarCicloLake(currentUserId, state.cycleNum || 1);
+  const cycleNum = state.cycleNum || 1;
+  const rpcEval = await avaliarCicloLake(currentUserId, cycleNum);
   const attempts = state.cycleAttempts || [];
   const rawPct = attempts.length
     ? Math.round(
@@ -951,11 +1070,27 @@ async function renderEvaluation() {
   const scorePct = Number(rpcEval?.weighted_score_pct ?? rawPct);
   const verdict = computeVerdictFromScore(scorePct);
 
+  state.evaluatedCycles = state.evaluatedCycles || [];
+  if (!state.evaluatedCycles.includes(cycleNum)) {
+    state.evaluatedCycles.push(cycleNum);
+    if (verdict.code === "dismissed") {
+      state.warnings = (state.warnings || 0) + 1;
+      if (state.warnings >= RULES.maxWarnings) {
+        state.gameStatus = "gameover";
+      }
+    }
+    await persistState();
+    updateHud();
+  }
+
+  const remainingLives = Math.max(0, RULES.maxWarnings - (state.warnings || 0));
+  const isGameOver = state.gameStatus === "gameover";
+
   el.innerHTML = `
     <div class="atelier-card p-6 sm:p-8 space-y-5" data-spotlight>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="spec-pill">Ciclo ${state.cycleNum || 1}</span>
-        <span class="count-pill">${verdict.label}</span>
+        <span class="spec-pill">Ciclo ${cycleNum} • Vidas: ${remainingLives}/${RULES.maxWarnings} ❤️</span>
+        <span class="count-pill">${isGameOver ? "Game Over" : verdict.label}</span>
       </div>
       <h2 class="font-serif text-2xl font-bold">Parecer de Desempenho</h2>
       <div class="eval-band-bar">
@@ -970,10 +1105,43 @@ async function renderEvaluation() {
         <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Score Ponderado</div><div class="text-xl font-bold font-mono">${scorePct}%</div></div>
       </div>
       <div class="surface-tile text-sm text-stone-700">
-        ${rpcEval?.feedback_rendered || "Avaliação consolidada com base nas 4 atividades concluídas."}
+        ${
+          isGameOver
+            ? "3 demissões atingidas. Sua carreira será reiniciada em Estagiário."
+            : rpcEval?.feedback_rendered ||
+              "Avaliação consolidada com base nas 4 atividades concluídas."
+        }
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="btnNextCycleAction" class="btn-primary">
+          ${isGameOver ? "Reiniciar Carreira (Estagiário)" : `Iniciar Ciclo ${cycleNum + 1}`}
+        </button>
       </div>
     </div>
   `;
+
+  document
+    .getElementById("btnNextCycleAction")
+    ?.addEventListener("click", async () => {
+      if (isGameOver) {
+        await resetCareerToStart("Carreira reiniciada como Estagiário.");
+        return;
+      }
+      state.cycleNum = cycleNum + 1;
+      state.sessionId = crypto.randomUUID();
+      state.cycleActivities = {
+        case: false,
+        drill: false,
+        project: false,
+        simulado: false,
+      };
+      state.cycleAttempts = [];
+      await persistState();
+      updateHud();
+      renderHome();
+      switchView("viewHome", "tabEscritorio");
+      showToast(`Ciclo ${state.cycleNum} iniciado com questões sorteadas.`);
+    });
 }
 
 function bindEvents() {
@@ -1231,13 +1399,8 @@ function bindEvents() {
   });
 
   on("btnResetProgress", async () => {
-    state = { ...defaultState(), introSeen: true };
-    await persistState();
-    applyPrefs();
-    updateHud();
-    renderHome();
+    await resetCareerToStart("Progresso reiniciado para Estagiário.");
     toggleModal("settingsModal", false);
-    showToast("Progresso reiniciado.");
   });
 
   document.addEventListener("pointermove", (e) => {
