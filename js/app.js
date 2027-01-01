@@ -7,6 +7,8 @@ let drillSession = null;
 let activeLibrarySubject = "all";
 let activeProjectIdx = 0;
 
+const CYCLE_PROJECT_COUNT = 3;
+
 function getTodayKey() {
   const now = new Date();
   const y = now.getFullYear();
@@ -68,6 +70,8 @@ function defaultState() {
     bestProjectPct: 0,
     bestSimuladoPct: 0,
     completedProjects: [],
+    projectResults: {},
+    cycleProjectIdsByCycle: {},
     reviewList: [],
     customQuestions: [],
     seenQuestionIds: [],
@@ -151,8 +155,32 @@ function getAllQuestions() {
   return [...cloudQuestions, ...(state?.customQuestions || [])];
 }
 
-function getAllProjects() {
-  return Array.isArray(cloudProjects) ? cloudProjects : [];
+function getCycleProjects() {
+  const pool = Array.isArray(cloudProjects) ? cloudProjects : [];
+  if (!pool.length) return [];
+
+  const cycleNum = state.cycleNum || 1;
+  state.cycleProjectIdsByCycle = state.cycleProjectIdsByCycle || {};
+
+  if (
+    !Array.isArray(state.cycleProjectIdsByCycle[cycleNum]) ||
+    !state.cycleProjectIdsByCycle[cycleNum].length
+  ) {
+    const picked = shuffleArray(pool).slice(
+      0,
+      Math.min(CYCLE_PROJECT_COUNT, pool.length),
+    );
+    state.cycleProjectIdsByCycle[cycleNum] = picked.map((p) => p.id);
+    if (currentUserId) {
+      localStorage.setItem(storageKey(currentUserId), JSON.stringify(state));
+    }
+  }
+
+  const ids = state.cycleProjectIdsByCycle[cycleNum];
+  const mapped = ids.map((id) => pool.find((p) => p.id === id)).filter(Boolean);
+  return mapped.length
+    ? mapped
+    : shuffleArray(pool).slice(0, Math.min(CYCLE_PROJECT_COUNT, pool.length));
 }
 
 function updateBankBadge() {
@@ -370,6 +398,8 @@ async function enterAppWithUser(userId) {
     completedProjects: Array.isArray(merged.completedProjects)
       ? merged.completedProjects
       : [],
+    projectResults: merged.projectResults || {},
+    cycleProjectIdsByCycle: merged.cycleProjectIdsByCycle || {},
     reviewList: Array.isArray(merged.reviewList) ? merged.reviewList : [],
     customQuestions: Array.isArray(merged.customQuestions)
       ? merged.customQuestions
@@ -923,7 +953,7 @@ function renderProject() {
   const container = document.getElementById("projectContainer");
   if (!container) return;
 
-  const projects = getAllProjects();
+  const projects = getCycleProjects();
   const cycleNum = state.cycleNum || 1;
 
   if (!projects.length) {
@@ -932,7 +962,7 @@ function renderProject() {
         <span class="spec-pill">Back-End • Ciclo ${cycleNum}</span>
         <h2 class="font-serif text-2xl font-bold">🗂️ Modo Projeto — Aguardando Base do Supabase</h2>
         <p class="text-sm text-stone-600">
-          Nenhum caso de escritório foi retornado pela nuvem. Cadastre/exponha os projetos no Lake antes de executar este módulo.
+          Nenhum case de escritório foi retornado pela nuvem. Execute <code>sql/05_office_projects.sql</code> e exponha <code>lake_refined</code> na Data API.
         </p>
       </div>
     `;
@@ -940,10 +970,34 @@ function renderProject() {
   }
 
   state.completedProjects = state.completedProjects || [];
-  const proj = projects[activeProjectIdx] || projects[0];
+  state.projectResults = state.projectResults || {};
+
+  if (activeProjectIdx >= projects.length) activeProjectIdx = 0;
+  const proj = projects[activeProjectIdx];
   const deliveryKey = `${proj.id}_c${cycleNum}`;
-  const alreadyDelivered = state.completedProjects.includes(deliveryKey);
+  const savedResult = state.projectResults[deliveryKey] || null;
+  const alreadyDelivered =
+    state.completedProjects.includes(deliveryKey) || Boolean(savedResult);
   const checklist = Array.isArray(proj.checklist) ? proj.checklist : [];
+  const deliveredCount = projects.filter((p) =>
+    state.completedProjects.includes(`${p.id}_c${cycleNum}`),
+  ).length;
+
+  const debitField =
+    Array.isArray(proj.debitOptions) && proj.debitOptions.length
+      ? `<select id="projDebitAccount" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""}>
+        <option value="">Selecione a conta a Débito...</option>
+        ${proj.debitOptions.map((opt) => `<option value="${opt}" ${savedResult?.debit_account === opt ? "selected" : ""}>${opt}</option>`).join("")}
+      </select>`
+      : `<input id="projDebitAccount" type="text" placeholder="Conta a Débito" value="${savedResult?.debit_account || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />`;
+
+  const creditField =
+    Array.isArray(proj.creditOptions) && proj.creditOptions.length
+      ? `<select id="projCreditAccount" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""}>
+        <option value="">Selecione a conta a Crédito...</option>
+        ${proj.creditOptions.map((opt) => `<option value="${opt}" ${savedResult?.credit_account === opt ? "selected" : ""}>${opt}</option>`).join("")}
+      </select>`
+      : `<input id="projCreditAccount" type="text" placeholder="Conta a Crédito" value="${savedResult?.credit_account || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />`;
 
   container.innerHTML = `
     <div class="atelier-card p-6 sm:p-8 space-y-5" data-spotlight>
@@ -952,36 +1006,51 @@ function renderProject() {
           <span class="spec-pill">${proj.roleContext || "Escritório"} • Ciclo ${cycleNum}</span>
           <h2 class="font-serif text-2xl font-bold mt-2">🗂️ Modo Projeto — ${proj.client || proj.title}</h2>
         </div>
-        <span class="count-pill">Corte 60% • Peso 20%</span>
+        <span class="count-pill">Entregues: ${deliveredCount}/${projects.length} • Peso 20%</span>
+      </div>
+
+      <div class="surface-tile text-xs sm:text-sm text-stone-700 space-y-1.5">
+        <div class="font-mono uppercase text-[11px] text-stone-500 font-bold">Como este módulo é avaliado</div>
+        <p>
+          Selecione <strong>Débito</strong>, <strong>Crédito</strong>, informe o <strong>Valor Auditado</strong> e marque o <strong>checklist técnico</strong>.
+          A avaliação considera: partida dobrada (35 pts), faixa do valor auditado (10 pts), checklist (15 pts) e base do case (40 pts).
+          Meta do case: <strong>${proj.targetScorePct || 75}%</strong>. Conclua os <strong>${projects.length} cases</strong> para consolidar a nota do Modo Projeto na aprovação do ciclo.
+        </p>
       </div>
 
       <div class="flex flex-wrap gap-2">
         ${projects
           .map((item, i) => {
-            const done = state.completedProjects.includes(
-              `${item.id}_c${cycleNum}`,
-            );
-            return `<button type="button" data-proj-tab="${i}" class="setting-chip ${i === activeProjectIdx ? "active" : ""}">${done ? "✅" : "📁"} Caso ${i + 1}</button>`;
+            const res = state.projectResults[`${item.id}_c${cycleNum}`];
+            const badge = res ? (res.goal_achieved ? "✅" : "⚠️") : "📁";
+            return `<button type="button" data-proj-tab="${i}" class="setting-chip ${i === activeProjectIdx ? "active" : ""}">${badge} Caso ${i + 1}</button>`;
           })
           .join("")}
       </div>
 
       <div class="surface-tile space-y-2">
-        <div class="text-xs font-mono uppercase text-amber-700 font-bold">${proj.title} • ${proj.normHint || "Norma CRC"}</div>
-        <p class="text-sm text-stone-700 leading-relaxed">${proj.brief}</p>
+        <div class="text-xs font-mono uppercase text-amber-700 font-bold">${proj.title} • ${proj.normHint}</div>
+        <p class="text-sm text-stone-800 leading-relaxed">${proj.brief}</p>
+      </div>
+
+      <div class="surface-tile border-amber-500/35 bg-amber-500/5 space-y-1.5">
+        <div class="text-xs font-mono uppercase text-amber-800 font-bold">💬 Explicação do Gestor</div>
+        <p class="text-sm text-stone-700 leading-relaxed">
+          ${proj.managerBriefText || "Valide a partida dobrada e a documentação de suporte antes de submeter o parecer."}
+        </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <input id="projDebitAccount" type="text" placeholder="Conta a Débito" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />
-        <input id="projCreditAccount" type="text" placeholder="Conta a Crédito" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />
-        <input id="projAmount" type="text" placeholder="Valor Auditado" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />
+        ${debitField}
+        ${creditField}
+        <input id="projAmount" type="text" placeholder="Valor Auditado (ex.: 80.000,00)" value="${savedResult?.amount_text || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />
       </div>
 
       <div class="space-y-2">
         ${checklist
           .map(
             (txt, idx) => `
-          <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
+          <label class="flex items-center gap-2 text-xs sm:text-sm text-stone-700 cursor-pointer">
             <input type="checkbox" class="proj-chk rounded accent-emerald-700" data-chk="${idx}" ${alreadyDelivered ? "checked disabled" : ""} />
             <span>${txt}</span>
           </label>
@@ -990,10 +1059,26 @@ function renderProject() {
           .join("")}
       </div>
 
+      ${
+        savedResult
+          ? `
+        <div class="surface-tile ${savedResult.goal_achieved ? "border-emerald-600/50" : "border-rose-500/50"} space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sm ${savedResult.goal_achieved ? "text-emerald-800" : "text-rose-700"}">
+              ${savedResult.goal_achieved ? "🏆 Resultado Alcançado" : "❌ Resultado Não Alcançado"} — ${savedResult.verdict_label}
+            </span>
+            <span class="font-mono text-xs font-bold">Nota: ${savedResult.score_pct}% (meta ${proj.targetScorePct || 75}%)</span>
+          </div>
+          <p class="text-sm text-stone-700">${savedResult.feedback_rendered}</p>
+        </div>
+      `
+          : ""
+      }
+
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <span class="text-xs font-mono text-stone-600">Melhor aproveitamento: <strong>${state.bestProjectPct || 0}%</strong></span>
+        <span class="text-xs font-mono text-stone-600">Média do Modo Projeto no ciclo: <strong>${state.cycleScores?.project ?? 0}%</strong></span>
         <button type="button" id="btnCompleteProjectDemo" class="btn-primary ${alreadyDelivered ? "opacity-60 cursor-not-allowed" : ""}" ${alreadyDelivered ? "disabled" : ""}>
-          ${alreadyDelivered ? "Parecer deste caso já entregue" : "Entregar Parecer & Partida Dobrada"}
+          ${alreadyDelivered ? "Parecer deste caso já avaliado" : "Entregar Parecer & Partida Dobrada"}
         </button>
       </div>
     </div>
@@ -1010,67 +1095,116 @@ function renderProject() {
   if (!btn || alreadyDelivered) return;
 
   btn.onclick = async () => {
-    const debit = (document.getElementById("projDebitAccount")?.value || "")
-      .trim()
-      .toLowerCase();
-    const credit = (document.getElementById("projCreditAccount")?.value || "")
-      .trim()
-      .toLowerCase();
+    const debit = (
+      document.getElementById("projDebitAccount")?.value || ""
+    ).trim();
+    const credit = (
+      document.getElementById("projCreditAccount")?.value || ""
+    ).trim();
     const amount = (document.getElementById("projAmount")?.value || "").trim();
     const checks = Array.from(container.querySelectorAll(".proj-chk"));
     const checkedCount = checks.filter((c) => c.checked).length;
 
     if (!debit || !credit || !amount) {
-      return showToast("Preencha Débito, Crédito e Valor Auditado.");
+      return showToast("Selecione Débito, Crédito e informe o Valor Auditado.");
     }
 
-    let score = 40;
-    if (
-      proj.expectedDebit &&
-      debit.includes(String(proj.expectedDebit).toLowerCase())
-    )
-      score += 20;
-    if (
-      proj.expectedCredit &&
-      credit.includes(String(proj.expectedCredit).toLowerCase())
-    )
-      score += 20;
-    if (checks.length) score += Math.round((checkedCount / checks.length) * 20);
+    const rpcRes = await salvarEntregaProjetoLake({
+      user_ref: currentUserId,
+      cycle_num: cycleNum,
+      project_id: proj.id,
+      debit_account: debit,
+      credit_account: credit,
+      amount_text: amount,
+      checked_items: checkedCount,
+      total_items: checklist.length,
+    });
 
-    state.bestProjectPct = Math.max(state.bestProjectPct || 0, score);
+    let score = Number(rpcRes?.score_pct);
+    let achieved = Boolean(rpcRes?.goal_achieved);
+    let verdictLabel = rpcRes?.verdict_label;
+    let feedback = rpcRes?.feedback_rendered;
+
+    if (!rpcRes) {
+      score = 40;
+      if (
+        proj.expectedDebit &&
+        debit.toLowerCase().includes(proj.expectedDebit.toLowerCase())
+      )
+        score += 20;
+      if (
+        proj.expectedCredit &&
+        credit.toLowerCase().includes(proj.expectedCredit.toLowerCase())
+      )
+        score += 15;
+      const num = Number(
+        String(amount)
+          .replace(/[^\d,.-]/g, "")
+          .replace(",", "."),
+      );
+      if (!Number.isNaN(num) && num >= proj.amountMin && num <= proj.amountMax)
+        score += 10;
+      if (checklist.length)
+        score += Math.round((checkedCount / checklist.length) * 15);
+      achieved = score >= (proj.targetScorePct || 75);
+      verdictLabel = achieved ? "Meta Alcançada" : "Abaixo da Meta do Case";
+      feedback = achieved
+        ? proj.rubric?.achieved ||
+          "Resultado alcançado conforme a norma aplicável."
+        : proj.rubric?.missed ||
+          "Resultado não alcançado: revise partida dobrada, valor e checklist.";
+    }
+
+    state.projectResults[deliveryKey] = {
+      debit_account: debit,
+      credit_account: credit,
+      amount_text: amount,
+      score_pct: score,
+      goal_achieved: achieved,
+      verdict_label: verdictLabel,
+      feedback_rendered: feedback,
+    };
+
+    if (!state.completedProjects.includes(deliveryKey)) {
+      state.completedProjects.push(deliveryKey);
+    }
+
+    const resultsCycle = projects
+      .map((p) => state.projectResults[`${p.id}_c${cycleNum}`])
+      .filter(Boolean);
+    const avgProject = resultsCycle.length
+      ? Math.round(
+          resultsCycle.reduce((acc, r) => acc + Number(r.score_pct || 0), 0) /
+            resultsCycle.length,
+        )
+      : score;
+
+    state.bestProjectPct = Math.max(state.bestProjectPct || 0, avgProject);
     state.cycleScores = state.cycleScores || {
       case: null,
       drill: null,
       project: null,
       simulado: null,
     };
-    state.cycleScores.project = Math.max(state.cycleScores.project || 0, score);
-    state.completedProjects.push(deliveryKey);
+    state.cycleScores.project = avgProject;
 
-    const passed = score >= RULES.trailPassPct;
-    if (state.mode === "trail") state.cycleActivities.project = true;
-    else if (!passed) {
-      state.warnings = Math.min(RULES.maxWarnings, (state.warnings || 0) + 1);
-      if (state.warnings >= RULES.maxWarnings) state.gameStatus = "gameover";
-    }
-
-    if (typeof salvarEntregaProjetoLake === "function" && currentUserId) {
-      await salvarEntregaProjetoLake({
-        user_ref: currentUserId,
-        cycle_num: cycleNum,
-        project_id: proj.id,
-        debit_account: debit,
-        credit_account: credit,
-        amount_text: amount,
-        score_pct: score,
-      });
+    const allDone = resultsCycle.length >= projects.length;
+    if (allDone) {
+      if (state.mode === "trail") {
+        state.cycleActivities.project = true;
+      } else if (avgProject < RULES.trailPassPct) {
+        state.warnings = Math.min(RULES.maxWarnings, (state.warnings || 0) + 1);
+        if (state.warnings >= RULES.maxWarnings) state.gameStatus = "gameover";
+      }
     }
 
     await persistState();
     updateHud();
     renderPhaseMap();
     renderProject();
-    showToast(`Parecer entregue (${score}% • ${proj.normHint || "Lake"}).`);
+    showToast(
+      achieved ? `Meta alcançada (${score}%).` : `Abaixo da meta (${score}%).`,
+    );
   };
 }
 

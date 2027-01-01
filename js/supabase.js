@@ -1,162 +1,185 @@
-let supabaseClient = null;
-
-function initSupabaseClient() {
-  if (
-    !window.supabase ||
-    !SUPABASE_CONFIG?.url ||
-    SUPABASE_CONFIG.url.includes("SEU-PROJETO")
-  ) {
-    return null;
-  }
-  if (!supabaseClient) {
-    supabaseClient = window.supabase.createClient(
-      SUPABASE_CONFIG.url,
-      SUPABASE_CONFIG.anonKey,
-    );
-  }
-  return supabaseClient;
-}
-
-function normalizeQuestionRow(q) {
-  const options = Array.isArray(q.options_json)
-    ? q.options_json
-    : Array.isArray(q.options)
-      ? q.options
-      : [];
-
-  return {
-    id: q.question_id || q.id,
-    questionSk: q.question_sk || null,
-    subjectId: q.subject_code || q.subject_id,
-    skillCode: q.skill_code || "",
-    skillName: q.skill_name || "",
-    difficulty: q.difficulty_code || q.difficulty || "basic",
-    topic: q.topic || "",
-    examStyle: q.exam_style || "FGV",
-    text: q.stem_text || q.text || "",
-    options,
-    answer: Number(q.answer_idx ?? q.answer ?? 0),
-    hint: q.hint_text || q.hint || "",
-    normRef: q.norm_ref || "",
-    trapType: q.trap_type || "",
-    feedbackJson: q.feedback_json || {},
-    summary: q.summary || {},
-  };
-}
+const supabaseClient =
+  typeof supabase !== "undefined" &&
+  SUPABASE_CONFIG?.url &&
+  SUPABASE_CONFIG?.anonKey
+    ? supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+    : null;
 
 async function carregarQuestoesNuvem() {
-  const client = initSupabaseClient();
-  if (!client) return [];
+  if (!supabaseClient) return [];
 
-  const goldRes = await client
-    .schema("lake_refined")
-    .from("question_bank_snapshot")
-    .select("*")
-    .eq("is_active", true)
-    .order("subject_code", { ascending: true })
-    .order("difficulty_code", { ascending: true });
+  try {
+    const { data, error } = await supabaseClient
+      .schema("lake_refined")
+      .from("question_bank_snapshot")
+      .select("*")
+      .eq("is_active", true);
 
-  if (
-    !goldRes.error &&
-    Array.isArray(goldRes.data) &&
-    goldRes.data.length > 0
-  ) {
-    return goldRes.data.map(normalizeQuestionRow);
+    if (!error && Array.isArray(data) && data.length > 0) {
+      return data.map((row) => ({
+        id: row.question_id,
+        questionSk: row.question_sk,
+        subjectId: row.subject_code,
+        skillCode: row.skill_code,
+        difficulty: row.difficulty_code,
+        topic: row.topic,
+        text: row.stem_text,
+        options: row.options_json || [],
+        answer: Number(row.answer_idx),
+        hint: row.hint_text || "",
+        normRef: row.norm_ref || "",
+        trapType: row.trap_type || "",
+        feedbackByOption: row.feedback_json || {},
+      }));
+    }
+  } catch (err) {
+    console.warn("Falha ao ler lake_refined.question_bank_snapshot:", err);
   }
 
-  const { data, error } = await client
-    .schema("rpg_v2")
-    .from("questions")
-    .select("*")
-    .eq("is_active", true)
-    .order("subject_id", { ascending: true })
-    .order("difficulty", { ascending: true });
+  return [];
+}
 
-  if (error || !Array.isArray(data)) {
-    console.error("Erro ao carregar questões:", goldRes.error || error);
-    return [];
+async function carregarProjetosNuvem() {
+  if (!supabaseClient) return [];
+
+  try {
+    const { data, error } = await supabaseClient
+      .schema("lake_refined")
+      .from("office_projects_snapshot")
+      .select("*")
+      .eq("is_active", true);
+
+    if (!error && Array.isArray(data)) {
+      return data.map((row) => ({
+        id: row.project_id,
+        client: row.client_name,
+        roleContext: row.role_context,
+        title: row.title,
+        brief: row.brief_text,
+        managerBriefText: row.manager_brief_text || "",
+        normHint: row.norm_ref || "Norma CRC",
+        expectedDebit: row.expected_debit || "",
+        expectedCredit: row.expected_credit || "",
+        amountMin: Number(row.amount_min ?? 0),
+        amountMax: Number(row.amount_max ?? 999999999),
+        targetScorePct: Number(row.target_score_pct ?? 75),
+        checklist: Array.isArray(row.checklist_json) ? row.checklist_json : [],
+        debitOptions: Array.isArray(row.debit_options_json)
+          ? row.debit_options_json
+          : [],
+        creditOptions: Array.isArray(row.credit_options_json)
+          ? row.credit_options_json
+          : [],
+        rubric: row.evaluation_rubric || {},
+      }));
+    }
+  } catch (err) {
+    console.warn("Tabela office_projects_snapshot ainda não disponível:", err);
   }
 
-  return data.map(normalizeQuestionRow);
+  return [];
 }
 
 async function carregarProgressoNuvem(userId) {
-  const client = initSupabaseClient();
-  if (!client || !userId) {
-    return { ok: false, state: null, error: "client_unavailable" };
+  if (!supabaseClient || !userId) return { ok: false, state: null };
+
+  try {
+    const { data, error } = await supabaseClient
+      .schema("rpg_v2")
+      .from("user_progress")
+      .select("state")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (error) return { ok: false, state: null };
+    return { ok: true, state: data?.state || null };
+  } catch {
+    return { ok: false, state: null };
   }
-
-  const { data, error } = await client
-    .schema("rpg_v2")
-    .from("user_progress")
-    .select("state, updated_at")
-    .eq("user_id", userId)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Erro ao carregar rpg_v2.user_progress:", error);
-    return { ok: false, state: null, error };
-  }
-
-  return {
-    ok: true,
-    state: data?.state || null,
-    updatedAt: data?.updated_at || null,
-  };
 }
 
-async function salvarProgressoNuvem(userId, progressState) {
-  const client = initSupabaseClient();
-  if (!client || !userId) {
-    return { ok: false, error: "client_unavailable" };
+async function salvarProgressoNuvem(userId, statePayload) {
+  if (!supabaseClient || !userId) return false;
+
+  try {
+    const { error } = await supabaseClient
+      .schema("rpg_v2")
+      .from("user_progress")
+      .upsert(
+        {
+          user_id: userId,
+          state: statePayload,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id" },
+      );
+    return !error;
+  } catch {
+    return false;
   }
-
-  const { error } = await client.schema("rpg_v2").from("user_progress").upsert(
-    {
-      user_id: userId,
-      state: progressState,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: "user_id" },
-  );
-
-  if (error) {
-    console.error("Erro ao salvar rpg_v2.user_progress:", error);
-    return { ok: false, error };
-  }
-
-  return { ok: true };
 }
 
 async function registrarTentativaLake(payload) {
-  const client = initSupabaseClient();
-  if (!client || !payload?.question_sk) return { ok: false };
+  if (!supabaseClient || !payload?.session_id || !payload?.question_sk)
+    return false;
 
-  const { error } = await client
-    .schema("lake_trusted")
-    .from("attempt_events_fact")
-    .upsert(payload, {
-      onConflict: "session_id,question_sk",
-      ignoreDuplicates: true,
-    });
-
-  if (error) {
-    console.warn("Aviso ao registrar attempt_events_fact:", error.message);
-    return { ok: false, error };
+  try {
+    const { error } = await supabaseClient
+      .schema("lake_trusted")
+      .from("attempt_events_fact")
+      .upsert(payload, {
+        onConflict: "session_id,question_sk",
+        ignoreDuplicates: true,
+      });
+    return !error;
+  } catch {
+    return false;
   }
-  return { ok: true };
+}
+
+async function salvarEntregaProjetoLake(payload) {
+  if (!supabaseClient || !payload?.user_ref || !payload?.project_id)
+    return null;
+
+  try {
+    const { data, error } = await supabaseClient
+      .schema("lake_refined")
+      .rpc("evaluate_office_project", {
+        p_user_ref: payload.user_ref,
+        p_cycle_num: Number(payload.cycle_num) || 1,
+        p_project_id: payload.project_id,
+        p_debit_account: payload.debit_account,
+        p_credit_account: payload.credit_account,
+        p_amount_text: payload.amount_text,
+        p_manager_note: payload.manager_note || "",
+        p_checked_items: Number(payload.checked_items) || 0,
+        p_total_items: Number(payload.total_items) || 0,
+      });
+
+    if (!error && data) {
+      return Array.isArray(data) ? data[0] || null : data;
+    }
+  } catch (err) {
+    console.warn("RPC evaluate_office_project indisponível:", err);
+  }
+
+  return null;
 }
 
 async function avaliarCicloLake(userRef, cycleNum) {
-  const client = initSupabaseClient();
-  if (!client) return null;
+  if (!supabaseClient || !userRef) return null;
 
-  const { data, error } = await client
-    .schema("lake_refined")
-    .rpc("evaluate_cycle", { p_user_ref: userRef, p_cycle_num: cycleNum });
+  try {
+    const { data, error } = await supabaseClient
+      .schema("lake_refined")
+      .rpc("evaluate_cycle", {
+        p_user_ref: userRef,
+        p_cycle_num: Number(cycleNum) || 1,
+      });
 
-  if (error || !Array.isArray(data) || data.length === 0) {
+    if (error) return null;
+    return Array.isArray(data) ? data[0] || null : data;
+  } catch {
     return null;
   }
-  return data[0];
 }
