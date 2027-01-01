@@ -12,6 +12,7 @@ const APP_STORAGE_PREFIX =
   typeof STORAGE_PREFIX === "string" && STORAGE_PREFIX
     ? STORAGE_PREFIX
     : "cc_rpg_v2_";
+
 const APP_RULES =
   typeof RULES === "object" && RULES
     ? RULES
@@ -32,6 +33,7 @@ const APP_RULES =
           promoted2Max: 75,
         },
       };
+
 const APP_ROLES =
   Array.isArray(typeof ROLES !== "undefined" ? ROLES : null) && ROLES.length
     ? ROLES
@@ -48,6 +50,7 @@ const APP_ROLES =
         { name: "Head", minXp: 2850 },
         { name: "Diretor / Sócio", minXp: 3600 },
       ];
+
 const APP_SUBJECTS =
   Array.isArray(typeof SUBJECTS !== "undefined" ? SUBJECTS : null) &&
   SUBJECTS.length
@@ -75,6 +78,400 @@ const APP_SUBJECTS =
           level: "Nível I",
         },
       ];
+
+// 9 fichas conceituais por eixo (3 linhas x 3 colunas — sem gabaritos)
+const LIBRARY_CARDS_BY_SUBJECT = {
+  geral: [
+    {
+      tag: "CPC 16",
+      title: "Estoques: Custo ou VRL",
+      incidence: "Altíssima",
+      rule: "Mensurar pelo menor valor entre custo e VRL. Armazenagem não necessária vai ao resultado.",
+      trap: "Confundir VRL com valor justo ou incluir tributos recuperáveis.",
+    },
+    {
+      tag: "CPC 27",
+      title: "Início da Depreciação",
+      incidence: "Altíssima",
+      rule: "Começa quando o ativo está disponível para uso, não no início comercial tardio.",
+      trap: "Esperar o primeiro faturamento para iniciar a depreciação.",
+    },
+    {
+      tag: "CPC 01",
+      title: "Teste de Impairment",
+      incidence: "Alta",
+      rule: "Comparar valor contábil ao maior entre valor justo líquido e valor em uso.",
+      trap: "Reverter perda de goodwill (proibido) ou inflar taxa de desconto.",
+    },
+    {
+      tag: "CPC 25",
+      title: "Provisões x Contingências",
+      incidence: "Altíssima",
+      rule: "Provisão exige obrigação presente e saída provável; possível vai só em nota.",
+      trap: "Criar provisão genérica para prejuízos futuros.",
+    },
+    {
+      tag: "CPC 00",
+      title: "Estrutura Conceitual",
+      incidence: "Alta",
+      rule: "Representação fidedigna exige neutralidade, completude e ausência de erro.",
+      trap: "Sobrepor forma jurídica à essência econômica.",
+    },
+    {
+      tag: "CPC 18",
+      title: "Investimentos (MEP)",
+      incidence: "Alta",
+      rule: "Coligadas e controladas usam equivalência patrimonial; dividendos reduzem o investimento.",
+      trap: "Reconhecer dividendo em dinheiro como receita no MEP.",
+    },
+    {
+      tag: "CPC 03",
+      title: "Fluxo de Caixa (DFC)",
+      incidence: "Média-alta",
+      rule: "Separa operacional, investimento e financiamento; juros seguem política consistente.",
+      trap: "Classificar compra de imobilizado como atividade operacional.",
+    },
+    {
+      tag: "CPC 26",
+      title: "Apresentação das Demonstrações",
+      incidence: "Média-alta",
+      rule: "Proibida a compensação de ativos e passivos, salvo previsão expressa.",
+      trap: "Abater adiantamento de cliente diretamente de duplicatas.",
+    },
+    {
+      tag: "CPC 30",
+      title: "Receitas e Competência",
+      incidence: "Alta",
+      rule: "Reconhece receita quando a obrigação de desempenho é satisfeita.",
+      trap: "Antecipar receita por emissão de nota sem entrega do bem/serviço.",
+    },
+  ],
+  custos: [
+    {
+      tag: "CPC 16",
+      title: "Absorção x Variável",
+      incidence: "Altíssima",
+      rule: "Absorção é exigido para fins societários/fiscais; variável apoia decisão gerencial.",
+      trap: "Esquecer o efeito da variação de estoques no lucro líquido.",
+    },
+    {
+      tag: "Capacidade",
+      title: "Ociosidade Fabril",
+      incidence: "Altíssima",
+      rule: "Custos fixos ociosos não integram o custo do estoque; vão para o resultado.",
+      trap: "Ratear capacidade ociosa sobre volume baixo para esconder custo.",
+    },
+    {
+      tag: "Margem",
+      title: "Margem de Contribuição",
+      incidence: "Alta",
+      rule: "MC = Preço de venda - custos e despesas variáveis.",
+      trap: "Deduzir custo fixo unitário no cálculo da margem.",
+    },
+    {
+      tag: "CVL",
+      title: "Ponto de Equilíbrio",
+      incidence: "Alta",
+      rule: "PE Contábil = Custos e Despesas Fixas / MC unitária.",
+      trap: "Incluir depreciação não desembolsável no PE financeiro.",
+    },
+    {
+      tag: "Rateio",
+      title: "Critérios de Rateio",
+      incidence: "Média-alta",
+      rule: "Devem guardar relação causal com o objeto de custeio.",
+      trap: "Usar critério arbitrário sem evidência de consumo.",
+    },
+    {
+      tag: "Departamentos",
+      title: "Departamentalização",
+      incidence: "Média-alta",
+      rule: "Separa centros produtivos de apoio antes da apropriação final.",
+      trap: "Misturar despesas administrativas no rateio fabril.",
+    },
+    {
+      tag: "Conjuntos",
+      title: "Produtos Conjuntos",
+      incidence: "Média",
+      rule: "Co-produtos exigem rateio; subprodutos têm valor irrelevante e reduzem custo.",
+      trap: "Tratar sucata relevante como receita financeira.",
+    },
+    {
+      tag: "Padrão",
+      title: "Custo Padrão e Variações",
+      incidence: "Média-alta",
+      rule: "Variação desfavorável de preço ou eficiência impacta o resultado/estoque.",
+      trap: "Inverter o sinal de variação favorável vs. desfavorável.",
+    },
+    {
+      tag: "Decisão",
+      title: "Margem de Segurança",
+      incidence: "Média",
+      rule: "Mede o quanto as vendas podem cair antes do prejuízo.",
+      trap: "Confundir margem de segurança com alavancagem operacional.",
+    },
+  ],
+  tributaria: [
+    {
+      tag: "LALUR",
+      title: "Adições e Exclusões",
+      incidence: "Altíssima",
+      rule: "Ajustam o lucro contábil para apurar o lucro real no IRPJ e na CSLL.",
+      trap: "Excluir despesa indedutível ou adicionar receita isenta.",
+    },
+    {
+      tag: "CPC 32",
+      title: "Tributos Diferidos",
+      incidence: "Alta",
+      rule: "Decorrem de diferenças temporárias entre base contábil e fiscal.",
+      trap: "Criar diferido sobre diferença permanente (ex.: multa).",
+    },
+    {
+      tag: "Ativo",
+      title: "Tributos a Recuperar",
+      incidence: "Altíssima",
+      rule: "Retenções sofridas e créditos habilitados compõem o ativo circulante.",
+      trap: "Tratar retenção sofrida como despesa definitiva.",
+    },
+    {
+      tag: "Regimes",
+      title: "Lucro Real x Presumido",
+      incidence: "Alta",
+      rule: "Presumido usa margens legais por atividade; real exige apuração contábil.",
+      trap: "Aplicar percentual de serviços sobre revenda.",
+    },
+    {
+      tag: "ICMS",
+      title: "Não Cumulatividade",
+      incidence: "Altíssima",
+      rule: "Crédito e débito se compensam; ICMS-ST tem regime próprio.",
+      trap: "Aproveitar crédito vedado por lei sem lastro.",
+    },
+    {
+      tag: "PIS/COFINS",
+      title: "Base de Créditos",
+      incidence: "Alta",
+      rule: "Insumos essenciais e relevantes seguem jurisprudência e regra do regime.",
+      trap: "Incluir energia/frete sem vínculo com a operação.",
+    },
+    {
+      tag: "Retenções",
+      title: "IRRF e CSRF Retidos",
+      incidence: "Média-alta",
+      rule: "Na fonte pagadora é passivo; no prestador é direito a compensar.",
+      trap: "Inverter o polo do lançamento contábil.",
+    },
+    {
+      tag: "Contingência",
+      title: "Parcelamentos Fiscais",
+      incidence: "Média",
+      rule: "Separa principal, juros e multas; respeita exigibilidade.",
+      trap: "Omitir ajuste de encargos no passivo.",
+    },
+    {
+      tag: "Receita",
+      title: "Tributos sobre Vendas",
+      incidence: "Alta",
+      rule: "Deduções de receita bruta reduzem para receita líquida.",
+      trap: "Duplicar imposto já destacado em devolução.",
+    },
+  ],
+  publica: [
+    {
+      tag: "Lei 4.320",
+      title: "Estágios da Despesa",
+      incidence: "Altíssima",
+      rule: "Empenho (reserva), liquidação (direito) e pagamento (extinção).",
+      trap: "Tratar empenho como despesa patrimonial liquidada.",
+    },
+    {
+      tag: "MCASP",
+      title: "Restos a Pagar",
+      incidence: "Altíssima",
+      rule: "Processados já liquidados; não processados exigem verificação.",
+      trap: "Confundir inscrição em RP com disponibilidade de caixa.",
+    },
+    {
+      tag: "VPA/VPD",
+      title: "Regime Patrimonial",
+      incidence: "Alta",
+      rule: "Variações patrimoniais seguem o fato gerador, não o caixa.",
+      trap: "Usar arrecadação orçamentária como regra única.",
+    },
+    {
+      tag: "Receita",
+      title: "Estágios da Receita",
+      incidence: "Alta",
+      rule: "Previsão, lançamento, arrecadação e recolhimento.",
+      trap: "Trocar arrecadação (agente) pelo recolhimento (tesouro).",
+    },
+    {
+      tag: "LRF",
+      title: "Dívida e Limites",
+      incidence: "Média-alta",
+      rule: "Controle fiscal sobre despesa com pessoal e endividamento.",
+      trap: "Desconsiderar transferências obrigatórias na leitura.",
+    },
+    {
+      tag: "Balanços",
+      title: "Balanço Orçamentário",
+      incidence: "Alta",
+      rule: "Evidencia receitas previstas vs. realizadas e despesas fixadas vs. executadas.",
+      trap: "Misturar superávit financeiro com resultado orçamentário.",
+    },
+    {
+      tag: "Patrimonial",
+      title: "Balanço Patrimonial Público",
+      incidence: "Média-alta",
+      rule: "Divide-se em Ativo/Passivo Financeiro e Permanente.",
+      trap: "Ignorar contas de compensação quando exigidas.",
+    },
+    {
+      tag: "NBC TSP",
+      title: "Depreciação Pública",
+      incidence: "Média-alta",
+      rule: "Bens públicos de uso especial e dominiais têm regras específicas.",
+      trap: "Aplicar lógica privada sem checar o MCASP.",
+    },
+    {
+      tag: "Adiantamento",
+      title: "Suprimento de Fundos",
+      incidence: "Média",
+      rule: "Regime especial de adiantamento com prestação de contas.",
+      trap: "Confundir com despesa extraorçamentária.",
+    },
+  ],
+  auditoria: [
+    {
+      tag: "NBC TA 705",
+      title: "Modificação de Opinião",
+      incidence: "Altíssima",
+      rule: "Relevante e não generalizada = ressalva; generalizada = adversa/abstenção.",
+      trap: "Inverter distorção relevante com limitação de escopo.",
+    },
+    {
+      tag: "NBC TA 200",
+      title: "Ceticismo Profissional",
+      incidence: "Alta",
+      rule: "Postura questionadora e avaliação crítica da evidência.",
+      trap: "Presumir boa-fé absoluta da administração.",
+    },
+    {
+      tag: "NBC TA 500",
+      title: "Evidência de Auditoria",
+      incidence: "Altíssima",
+      rule: "Evidência externa direta pesa mais que cópias internas.",
+      trap: "Ignorar suficiência e adequação em conjunto.",
+    },
+    {
+      tag: "Controles",
+      title: "Testes de Controle",
+      incidence: "Alta",
+      rule: "Avaliam desenho e efetividade operacional dos controles internos.",
+      trap: "Substituir teste substantivo apenas por controle.",
+    },
+    {
+      tag: "Amostragem",
+      title: "Risco de Amostragem",
+      incidence: "Média-alta",
+      rule: "Conclusão da amostra pode diferir do resultado populacional.",
+      trap: "Extrapolar erro sem analisar causa raiz.",
+    },
+    {
+      tag: "NBC TA 505",
+      title: "Confirmações Externas",
+      incidence: "Média-alta",
+      rule: "Circularização direta de bancos, clientes e advogados.",
+      trap: "Deixar o cliente intermediar o envio da carta.",
+    },
+    {
+      tag: "NBC TA 700",
+      title: "Relatório do Auditor",
+      incidence: "Alta",
+      rule: "Estrutura padronizada e responsabilidade clara sobre as demonstrações.",
+      trap: "Confundir parágrafo de ênfase com ressalva.",
+    },
+    {
+      tag: "Fraude",
+      title: "NBC TA 240",
+      incidence: "Média-alta",
+      rule: "Distorção intencional exige atenção a receitas e estimativas.",
+      trap: "Tratar toda fraude como erro não intencional.",
+    },
+    {
+      tag: "Eventos",
+      title: "Eventos Subsequentes",
+      incidence: "Média",
+      rule: "Separa eventos que exigem ajuste dos que exigem divulgação.",
+      trap: "Ajustar balanço por fato novo não existente na data-base.",
+    },
+  ],
+  etica: [
+    {
+      tag: "NBC PG 01",
+      title: "Sigilo Profissional",
+      incidence: "Altíssima",
+      rule: "Sigilo é regra, salvo dever legal, autorização ou defesa própria.",
+      trap: "Divulgar dados a terceiros sem respaldo legal.",
+    },
+    {
+      tag: "Independência",
+      title: "Conflito de Interesses",
+      incidence: "Altíssima",
+      rule: "Ameaças exigem salvaguardas ou recusa do trabalho.",
+      trap: "Aceitar vínculo que comprometa julgamento técnico.",
+    },
+    {
+      tag: "Honorários",
+      title: "Fixação e Cobrança",
+      incidence: "Alta",
+      rule: "Devem refletir complexidade, tempo e responsabilidade técnica.",
+      trap: "Aviltar honorários de forma antiética ou enganosa.",
+    },
+    {
+      tag: "CEPC",
+      title: "Deveres do Contador",
+      incidence: "Alta",
+      rule: "Zelo, diligência, guarda documental e educação continuada.",
+      trap: "Assinar peça contábil sem participação técnica.",
+    },
+    {
+      tag: "Penalidades",
+      title: "Infrações Disciplinares",
+      incidence: "Média-alta",
+      rule: "Advertência, censura pública, suspensão ou cassação.",
+      trap: "Confundir sanção ética com esfera civil/criminal.",
+    },
+    {
+      tag: "Publicidade",
+      title: "Divulgação Profissional",
+      incidence: "Média-alta",
+      rule: "Informativa e sóbria; vedada promessa de resultado.",
+      trap: "Usar comparativos depreciativos de colegas.",
+    },
+    {
+      tag: "Acervo",
+      title: "Guarda de Documentos",
+      incidence: "Média",
+      rule: "Respeito ao direito de retenção e devolução ordenada.",
+      trap: "Reter documentos indevidamente fora das hipóteses legais.",
+    },
+    {
+      tag: "Relação",
+      title: "Sucessão de Colegas",
+      incidence: "Média-alta",
+      rule: "Comunicação e transparência na transição de serviços.",
+      trap: "Assumir trabalho sem ciência do encerramento anterior.",
+    },
+    {
+      tag: "Governança",
+      title: "Integridade Corporativa",
+      incidence: "Média",
+      rule: "Canal de denúncias, compliance e prevenção a ilícitos.",
+      trap: "Ignorar indícios reiterados de irregularidade.",
+    },
+  ],
+};
 
 function getTodayKey() {
   const now = new Date();
@@ -181,6 +578,7 @@ function defaultState() {
     cycleScores: { case: null, drill: null, project: null, simulado: null },
     cycleAttempts: [],
     handoutUpdatedAt: null,
+    handoutEdition: 1,
   };
 }
 
@@ -442,59 +840,50 @@ async function resetCareerToStart(
 }
 
 async function updateHandoutFromBank() {
-  showToast("Atualizando apostila com o banco...");
-  if (typeof carregarQuestoesNuvem === "function") {
-    const fresh = await carregarQuestoesNuvem();
-    if (Array.isArray(fresh) && fresh.length > 0) {
-      cloudQuestions = fresh.map(normalizeQuestionItem).filter(Boolean);
+  const btn = document.getElementById("btnRefreshHandout");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Atualizando...";
+  }
+  showToast("Sincronizando apostila com o banco...");
+
+  try {
+    const [questions, projects] = await Promise.all([
+      typeof carregarQuestoesNuvem === "function"
+        ? carregarQuestoesNuvem()
+        : Promise.resolve([]),
+      typeof carregarProjetosNuvem === "function"
+        ? carregarProjetosNuvem()
+        : Promise.resolve([]),
+    ]);
+
+    if (Array.isArray(questions) && questions.length > 0) {
+      cloudQuestions = questions.map(normalizeQuestionItem).filter(Boolean);
+    }
+    if (Array.isArray(projects)) {
+      cloudProjects = projects;
+    }
+
+    if (state) {
+      state.handoutEdition = (Number(state.handoutEdition) || 1) + 1;
+      state.handoutUpdatedAt = new Date().toISOString();
+      await persistState();
+    }
+
+    updateBankBadge();
+    switchView("viewLibrary", "tabLibrary");
+    renderLibrary();
+    showToast(
+      `Apostila atualizada (Ed. #${state?.handoutEdition || 1} • ${getAllQuestions().length}/${APP_RULES.bankTargetCount}).`,
+    );
+  } catch {
+    showToast("Não foi possível atualizar a apostila agora.");
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Atualizar Apostila";
     }
   }
-  updateBankBadge();
-
-  const allQ = getAllQuestions();
-  const grouped = {};
-  allQ.forEach((q) => {
-    const key = q.subjectId || "geral";
-    if (!grouped[key]) grouped[key] = [];
-    grouped[key].push(q);
-  });
-
-  const lines = [
-    "# Apostila Atualizada — Carreira Contábil RPG (v2)",
-    `- Gerada em: ${new Date().toLocaleString("pt-BR")}`,
-    `- Questões ativas: ${allQ.length}/${APP_RULES.bankTargetCount}`,
-    "",
-  ];
-
-  Object.keys(grouped)
-    .sort()
-    .forEach((subjectId) => {
-      const items = grouped[subjectId];
-      const subName =
-        APP_SUBJECTS.find((s) => s.id === subjectId)?.name ||
-        subjectId.toUpperCase();
-      lines.push(`## ${subName} (${items.length} questões)`);
-      items.slice(0, 10).forEach((q, idx) => {
-        lines.push(`${idx + 1}. **${q.id}** — ${q.topic}: ${q.text}`);
-      });
-      lines.push("");
-    });
-
-  const md = lines.join("\n");
-  state.handoutUpdatedAt = new Date().toISOString();
-  localStorage.setItem(`${APP_STORAGE_PREFIX}handout_md`, md);
-  await persistState();
-
-  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `apostila_crc_${allQ.length}q.md`;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast(
-    `Apostila atualizada (${allQ.length}/${APP_RULES.bankTargetCount}).`,
-  );
 }
 
 function generateIdCode() {
@@ -569,6 +958,7 @@ async function enterAppWithUser(userId) {
       ? merged.customQuestions
       : [],
     bestCasePct: merged.bestCasePct || {},
+    handoutEdition: Math.max(1, Number(merged.handoutEdition) || 1),
   };
 
   document.getElementById("headerUserId").textContent = cleanId;
@@ -1222,14 +1612,6 @@ function renderProject() {
         </div>
         <span class="count-pill">Entregues: ${deliveredCount}/${projects.length} • Peso 20%</span>
       </div>
-
-      <div class="surface-tile text-xs sm:text-sm text-stone-700 space-y-1.5">
-        <div class="font-mono uppercase text-[11px] text-stone-500 font-bold">Como este módulo é avaliado</div>
-        <p>
-          Conclua os <strong>${projects.length} cases</strong> para liberar a próxima etapa. A avaliação considera partida dobrada, faixa do valor auditado, checklist e base do case.
-        </p>
-      </div>
-
       <div class="flex flex-wrap gap-2">
         ${projects
           .map((item, i) => {
@@ -1239,18 +1621,15 @@ function renderProject() {
           })
           .join("")}
       </div>
-
       <div class="surface-tile space-y-2">
         <div class="text-xs font-mono uppercase text-amber-700 font-bold">${proj.title} • ${proj.normHint || ""}</div>
         <p class="text-sm text-stone-800 leading-relaxed">${proj.brief}</p>
       </div>
-
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         ${debitField}
         ${creditField}
         <input id="projAmount" type="text" placeholder="Valor Auditado (ex.: 80.000,00)" value="${savedResult?.amount_text || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />
       </div>
-
       <div class="space-y-2">
         ${checklist
           .map(
@@ -1263,7 +1642,6 @@ function renderProject() {
           )
           .join("")}
       </div>
-
       ${
         savedResult
           ? `
@@ -1279,7 +1657,6 @@ function renderProject() {
       `
           : ""
       }
-
       <div class="flex flex-wrap items-center justify-between gap-3">
         <span class="text-xs font-mono text-stone-600">Média do Modo Projeto no ciclo: <strong>${state.cycleScores?.project ?? 0}%</strong></span>
         <button type="button" id="btnCompleteProjectDemo" class="btn-primary ${alreadyDelivered ? "opacity-60 cursor-not-allowed" : ""}" ${alreadyDelivered ? "disabled" : ""}>
@@ -1398,9 +1775,8 @@ function renderProject() {
 
     const allDone = resultsCycle.length >= projects.length;
     if (allDone) {
-      if (state.mode === "trail") {
-        state.cycleActivities.project = true;
-      } else if (avgProject < APP_RULES.trailPassPct) {
+      if (state.mode === "trail") state.cycleActivities.project = true;
+      else if (avgProject < APP_RULES.trailPassPct) {
         state.warnings = Math.min(
           APP_RULES.maxWarnings,
           (state.warnings || 0) + 1,
@@ -1467,9 +1843,15 @@ function renderLibrary() {
   const allQ = getAllQuestions();
   const tabs = document.getElementById("libraryTabs");
   const content = document.getElementById("libraryContent");
+  if (!tabs || !content) return;
+
+  const edition = Math.max(1, Number(state?.handoutEdition) || 1);
+  const stampText = state?.handoutUpdatedAt
+    ? new Date(state.handoutUpdatedAt).toLocaleString("pt-BR")
+    : "Base inicial";
 
   tabs.innerHTML = [
-    `<button type="button" data-lib="all" class="setting-chip ${activeLibrarySubject === "all" ? "active" : ""}">Todas</button>`,
+    `<button type="button" data-lib="all" class="setting-chip ${activeLibrarySubject === "all" ? "active" : ""}">Visão Geral</button>`,
     ...APP_SUBJECTS.map(
       (s) =>
         `<button type="button" data-lib="${s.id}" class="setting-chip ${activeLibrarySubject === s.id ? "active" : ""}">${s.icon} ${s.name}</button>`,
@@ -1483,26 +1865,52 @@ function renderLibrary() {
     };
   });
 
-  const filtered =
+  const baseCards =
     activeLibrarySubject === "all"
-      ? allQ
-      : allQ.filter((q) => q.subjectId === activeLibrarySubject);
-  content.innerHTML = filtered.length
-    ? filtered
-        .map(
-          (q) => `
-        <div class="atelier-card p-5 space-y-2" data-spotlight>
-          <div class="flex items-center justify-between text-xs font-mono text-stone-500">
-            <span>${q.subjectId}</span>
-            <span>${q.difficulty}</span>
-          </div>
-          <div class="font-bold text-sm">${q.topic || "Questão Auditada"}</div>
-          <p class="text-xs text-stone-600 line-clamp-3">${q.text}</p>
+      ? APP_SUBJECTS.flatMap((sub) => {
+          const items = LIBRARY_CARDS_BY_SUBJECT[sub.id] || [];
+          const offset = ((edition - 1) * 2) % Math.max(1, items.length);
+          const rotated = [...items.slice(offset), ...items.slice(0, offset)];
+          return rotated
+            .slice(0, 2)
+            .map((c) => ({ ...c, subjectName: sub.name, icon: sub.icon }));
+        }).slice(0, 9)
+      : (() => {
+          const sub =
+            APP_SUBJECTS.find((s) => s.id === activeLibrarySubject) ||
+            APP_SUBJECTS[0];
+          const items = LIBRARY_CARDS_BY_SUBJECT[sub.id] || [];
+          const offset = (edition - 1) % Math.max(1, items.length);
+          const rotated = [...items.slice(offset), ...items.slice(0, offset)];
+          return rotated
+            .slice(0, 9)
+            .map((c) => ({ ...c, subjectName: sub.name, icon: sub.icon }));
+        })();
+
+  const banner = `
+    <div class="col-span-full surface-tile flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <span>Apostila Conceitual • <strong>Edição #${edition}</strong> • Atualizada: <strong>${stampText}</strong></span>
+      <span>Banco ativo: <strong>${allQ.length}/${APP_RULES.bankTargetCount}</strong> • 9 cards por tela</span>
+    </div>
+  `;
+
+  content.innerHTML =
+    banner +
+    baseCards
+      .map(
+        (card) => `
+      <article class="atelier-card p-5 space-y-2.5" data-spotlight>
+        <div class="flex items-center justify-between gap-2 text-xs font-mono">
+          <span class="spec-pill">${card.icon} ${card.tag}</span>
+          <span class="count-pill">${card.incidence}</span>
         </div>
-      `,
-        )
-        .join("")
-    : `<div class="surface-tile text-sm text-stone-600">Nenhuma questão carregada.</div>`;
+        <h3 class="font-serif text-base font-bold text-stone-950">${card.title}</h3>
+        <p class="text-xs text-stone-700 leading-relaxed"><strong>Essência:</strong> ${card.rule}</p>
+        <p class="text-xs text-rose-800 leading-relaxed"><strong>Pegadinha:</strong> ${card.trap}</p>
+      </article>
+    `,
+      )
+      .join("");
 }
 
 function renderReview() {
