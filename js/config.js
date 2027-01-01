@@ -14,6 +14,12 @@ const RULES = {
   maxWarnings: 3,
   bankTargetCount: 500,
   cycleActivities: ["case", "drill", "project", "simulado"],
+  moduleWeights: {
+    case: 0.25,
+    drill: 0.15,
+    project: 0.2,
+    simulado: 0.4,
+  },
   scoreBands: {
     dismissedMax: 40,
     retainedMax: 55,

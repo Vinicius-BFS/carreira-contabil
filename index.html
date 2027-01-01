@@ -329,10 +329,10 @@
               <p
                 class="text-stone-600 text-base sm:text-lg max-w-xl leading-relaxed"
               >
-                Prepare-se para o CRC em uma
-                <strong>Trilha RPG (corte 60%)</strong> ou alterne para o
-                <strong>Modo Livre (SaaS)</strong>, com banco auditado no
-                Supabase e caderno de erros unificado.
+                Prepare-se para o CRC no <strong>Modo Trilha</strong> (média
+                ponderada no ciclo 4/4) ou no <strong>Modo Livre</strong> (todos
+                os módulos abertos), com banco auditado no Supabase e caderno de
+                erros unificado.
               </p>
 
               <div
@@ -529,11 +529,13 @@
                   Como funciona a sua jornada até o CRC
                 </h1>
                 <p class="text-stone-600 text-sm sm:text-base max-w-2xl">
-                  Cada ciclo reúne <strong>4 atividades</strong> com questões
-                  sorteadas sem repetição imediata. Você
-                  <strong>não perde vida por matéria</strong>: o veredito de
-                  promoção, manutenção ou demissão sai apenas na
-                  <strong>Avaliação do Ciclo</strong> ao fechar 4/4.
+                  Leia as regras abaixo antes de escolher o
+                  <strong>Modo Trilha</strong> (padrão de carreira) ou o
+                  <strong>Modo Livre</strong>. No Modo Trilha, o cargo só muda
+                  ao concluir as 4 atividades do ciclo pela
+                  <strong>média ponderada</strong>. No Modo Livre, todos os
+                  módulos ficam abertos, sem avaliação de ciclo e com vidas por
+                  atividade.
                 </p>
               </div>
               <span class="text-xs font-mono text-stone-600">
@@ -552,16 +554,15 @@
                     <span class="font-bold text-stone-950"
                       >🏢 Fase 1 — Escritório (Casos)</span
                     >
-                    <span class="spec-pill">10 questões • Corte 60%</span>
+                    <span class="spec-pill">Peso 25% • Corte 60%</span>
                   </div>
                   <p class="text-stone-600">
                     <strong>Objetivo:</strong> consolidar CPCs, NBCs e
                     lançamentos por disciplina.
                   </p>
                   <p class="text-stone-600">
-                    <strong>O que fazer:</strong> responda 10 casos sorteados
-                    (com 50/50 e Dica disponíveis). Falhas vão para o Caderno de
-                    Erros, mas não descontam vidas.
+                    <strong>O que fazer:</strong> responda os casos sorteados do
+                    setor (com 50/50 e Dica). Falhas entram no Caderno de Erros.
                   </p>
                 </div>
 
@@ -570,16 +571,15 @@
                     <span class="font-bold text-stone-950"
                       >⚡ Fase 2 — Treino Rápido</span
                     >
-                    <span class="spec-pill">10 questões • Corte 60%</span>
+                    <span class="spec-pill">Peso 15% • Corte 60%</span>
                   </div>
                   <p class="text-stone-600">
                     <strong>Objetivo:</strong> treinar agilidade e leitura de
                     banca sem perder precisão.
                   </p>
                   <p class="text-stone-600">
-                    <strong>O que fazer:</strong> conclua a rodada sorteada na
-                    trilha (liberada após 60% em um caso no Modo Trilha, ou
-                    livre no Modo Livre).
+                    <strong>O que fazer:</strong> conclua a rodada sorteada para
+                    compor a nota do ciclo.
                   </p>
                 </div>
 
@@ -588,7 +588,7 @@
                     <span class="font-bold text-stone-950"
                       >🗂️ Fase 3 — Modo Projeto</span
                     >
-                    <span class="spec-pill">Dossiê • Corte 60%</span>
+                    <span class="spec-pill">Peso 20% • Corte 60%</span>
                   </div>
                   <p class="text-stone-600">
                     <strong>Objetivo:</strong> aplicar visão contábil integrada
@@ -596,8 +596,7 @@
                   </p>
                   <p class="text-stone-600">
                     <strong>O que fazer:</strong> preencha contrapartidas,
-                    marque o checklist técnico e registre a entrega do dossiê
-                    para avançar no ciclo.
+                    marque o checklist técnico e registre a entrega do dossiê.
                   </p>
                 </div>
 
@@ -606,16 +605,15 @@
                     <span class="font-bold text-stone-950"
                       >🎯 Fase 4 — Simulado CRC</span
                     >
-                    <span class="spec-pill">10, 25 ou 50q • Corte 50%</span>
+                    <span class="spec-pill">Peso 40% • Corte 50%</span>
                   </div>
                   <p class="text-stone-600">
                     <strong>Objetivo:</strong> simular resistência de prova sem
                     apoios (sem 50/50 nem Dica).
                   </p>
                   <p class="text-stone-600">
-                    <strong>O que fazer:</strong> escolha o tamanho (50 completo
-                    como destaque, 25 ou 10) com embaralhamento Fisher-Yates e
-                    feche o ciclo para liberar a Avaliação.
+                    <strong>O que fazer:</strong> escolha 50 (completo), 25 ou
+                    10 questões embaralhadas e feche o ciclo.
                   </p>
                 </div>
               </div>
@@ -624,7 +622,8 @@
             <!-- Regras de promoção, manutenção, demissão, game over e vitória -->
             <div class="space-y-3">
               <h2 class="font-serif text-xl font-bold text-stone-950">
-                2. Regras de promoção, manutenção, demissão e fim de jogo
+                2. Regras de promoção, manutenção, demissão e fim de jogo (Modo
+                Trilha)
               </h2>
               <div
                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs"
@@ -681,8 +680,7 @@
                     >💀 Game Over (3/3 demissões):</strong
                   >
                   <span class="text-stone-600">
-                    ao zerar as 3 vidas acumuladas por demissão em ciclos, a
-                    carreira reinicia do zero em
+                    ao zerar as 3 vidas, a carreira reinicia do zero em
                     <strong>Estagiário</strong>.
                   </span>
                 </div>
@@ -757,6 +755,33 @@
               </div>
             </div>
 
+            <!-- Escolha no fim da página -->
+            <div class="surface-tile space-y-2.5">
+              <div
+                class="text-xs font-mono uppercase tracking-wider text-stone-500"
+              >
+                Escolha como deseja jogar este ciclo
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  id="btnIntroModeTrail"
+                  type="button"
+                  class="setting-chip active text-left"
+                >
+                  🗺️ <strong>Modo Trilha</strong> — Fases em ordem, média
+                  ponderada em 4/4 e 3 vidas na carreira.
+                </button>
+                <button
+                  id="btnIntroModeFree"
+                  type="button"
+                  class="setting-chip text-left"
+                >
+                  ⚡ <strong>Modo Livre</strong> — Todos os módulos abertos, sem
+                  avaliação de ciclo, vidas por atividade.
+                </button>
+              </div>
+            </div>
+
             <div class="pt-2 flex justify-end">
               <button
                 id="btnStartJourney"
@@ -780,14 +805,15 @@
                 class="mode-switch active"
                 type="button"
               >
-                🗺️ Modo Trilha (RPG)
+                🗺️ Modo Trilha
               </button>
               <button id="btnModeFree" class="mode-switch" type="button">
-                ⚡ Modo Livre (SaaS)
+                ⚡ Modo Livre
               </button>
             </div>
             <span id="modeHintText" class="text-xs font-mono text-stone-600">
-              Siga a trilha em ordem (mín. 60%) para liberar cada fase.
+              Modo Trilha: siga em ordem (mín. 60%). Promoção via média
+              ponderada em 4/4.
             </span>
           </div>
 
@@ -905,7 +931,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span id="quizSubjectTag" class="spec-pill">Disciplina</span>
                   <span id="quizSpecBadge" class="spec-pill"
-                    >Corte 60% • Sem perda de vida por matéria</span
+                    >Corte 60% • Modo Trilha</span
                   >
                 </div>
                 <div id="quizPowerups" class="flex flex-wrap gap-2">
@@ -1011,12 +1037,10 @@
                   ⚡ Treino Rápido
                 </h2>
                 <p class="text-sm text-stone-600">
-                  Fixação rápida com 10 questões sorteadas e +15 XP por acerto.
+                  Fixação rápida com questões sorteadas e +15 XP por acerto.
                 </p>
               </div>
-              <span class="spec-pill"
-                >Corte 60% • Sem perda de vida por fase</span
-              >
+              <span class="spec-pill">Corte 60% • Peso 15% na Trilha</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <button
