@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light" data-font="md" data-motion="normal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carreira Contábil RPG (v2) — Preparatório CRC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body
+    class="min-h-screen flex antialiased selection:bg-amber-500/20 selection:text-amber-950"
+  >
+    <!-- SIDEBAR RETRÁTIL -->
+    <aside
+      id="appSidebar"
+      data-collapsed="true"
+      class="sidebar fixed inset-y-0 left-0 z-40 w-72 lg:w-[78px] lg:data-[collapsed=false]:w-72 -translate-x-full lg:translate-x-0 bg-[#0b0f14] text-stone-100 border-r border-stone-800/90 flex flex-col transition-all duration-300 hidden"
+      aria-label="Navegação principal"
+    >
+      <div
+        class="h-16 px-4 border-b border-stone-800/90 flex items-center justify-between gap-2"
+      >
+        <button
+          id="btnHomeBrand"
+          class="flex items-center gap-3 text-left min-w-0 group"
+          type="button"
+        >
+          <span
+            class="w-10 h-10 rounded-xl bg-amber-400 text-[#0b0f14] font-mono font-bold flex items-center justify-center shrink-0 shadow-md group-hover:rotate-[-3deg] transition"
+          >
+            CC
+          </span>
+          <span class="sidebar-label min-w-0">
+            <span
+              class="block font-serif text-sm font-bold tracking-tight truncate text-stone-50"
+            >
+              Carreira Contábil
+            </span>
+            <span
+              class="block text-[10px] font-mono uppercase tracking-widest text-amber-300/90"
+            >
+              v2 • CRC Atelier
+            </span>
+          </span>
+        </button>
+
+        <button
+          id="btnToggleSidebar"
+          type="button"
+          class="w-9 h-9 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-300 flex items-center justify-center shrink-0 transition"
+          title="Abrir ou recolher menu"
+          aria-label="Abrir ou recolher menu"
+        >
+          ☰
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-3 py-5 space-y-6">
+        <div>
+          <div
+            class="sidebar-label px-2.5 mb-2 text-[10px] font-mono uppercase tracking-[0.18em] text-stone-500"
+          >
+            Jornada
+          </div>
+          <nav class="space-y-1">
+            <button
+              id="tabEscritorio"
+              class="sidebar-item active"
+              data-tooltip="Escritório"
+              type="button"
+            >
+              <span class="sidebar-icon">🏢</span>
+              <span class="sidebar-label">Escritório</span>
+            </button>
+            <button
+              id="tabDrill"
+              class="sidebar-item"
+              data-tooltip="Treino Rápido"
+              type="button"
+            >
+              <span class="sidebar-icon">⚡</span>
+              <span class="sidebar-label flex-1 text-left">Treino Rápido</span>
+              <span
+                id="lockBadgeDrill"
+                class="sidebar-label text-[10px] font-mono text-amber-300/80"
+                >60%</span
+              >
+            </button>
+            <button
+              id="tabProject"
+              class="sidebar-item"
+              data-tooltip="Modo Projeto"
+              type="button"
+            >
+              <span class="sidebar-icon">🗂️</span>
+              <span class="sidebar-label flex-1 text-left">Modo Projeto</span>
+              <span
+                id="lockBadgeProject"
+                class="sidebar-label text-[10px] font-mono text-amber-300/80"
+                >60%</span
+              >
+            </button>
+            <button
+              id="tabSimulado"
+              class="sidebar-item"
+              data-tooltip="Simulado CRC"
+              type="button"
+            >
+              <span class="sidebar-icon">🎯</span>
+              <span class="sidebar-label flex-1 text-left">Simulado CRC</span>
+              <span
+                id="lockBadgeSimulado"
+                class="sidebar-label text-[10px] font-mono text-emerald-300/80"
+                >50%</span
+              >
+            </button>
+            <button
+              id="tabEvaluation"
+              class="sidebar-item"
+              data-tooltip="Avaliação do Ciclo"
+              type="button"
+            >
+              <span class="sidebar-icon">📋</span>
+              <span class="sidebar-label flex-1 text-left">Avaliação</span>
+              <span
+                id="badgeEvaluation"
+                class="sidebar-label text-[10px] font-mono text-amber-300/80"
+                >0/4</span
+              >
+            </button>
+          </nav>
+        </div>
+
+        <div>
+          <div
+            class="sidebar-label px-2.5 mb-2 text-[10px] font-mono uppercase tracking-[0.18em] text-stone-500"
+          >
+            Estudo &amp; Dados
+          </div>
+          <nav class="space-y-1">
+            <button
+              id="tabLibrary"
+              class="sidebar-item"
+              data-tooltip="Biblioteca"
+              type="button"
+            >
+              <span class="sidebar-icon">📖</span>
+              <span class="sidebar-label">Biblioteca</span>
+            </button>
+            <button
+              id="tabReview"
+              class="sidebar-item"
+              data-tooltip="Revisão"
+              type="button"
+            >
+              <span class="sidebar-icon">📝</span>
+              <span class="sidebar-label flex-1 text-left">Revisão</span>
+              <span
+                id="reviewBadge"
+                class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-rose-500/20 text-rose-300 hidden"
+                >0</span
+              >
+            </button>
+            <button
+              id="tabMetrics"
+              class="sidebar-item"
+              data-tooltip="Indicadores"
+              type="button"
+            >
+              <span class="sidebar-icon">📊</span>
+              <span class="sidebar-label">Indicadores</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-stone-800/90">
+        <details id="accountDropdown" class="group">
+          <summary
+            class="sidebar-item cursor-pointer list-none select-none justify-between"
+            data-tooltip="Conta & Dados"
+          >
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="sidebar-icon">▾</span>
+              <span class="sidebar-label truncate">Conta &amp; Dados</span>
+            </span>
+          </summary>
+          <div class="mt-1.5 space-y-1 pl-1">
+            <button id="btnOpenIdModal" class="sidebar-subitem" type="button">
+              <span>🪪</span>
+              <span class="sidebar-label truncate">
+                ID:
+                <strong id="headerUserId" class="font-mono text-amber-300"
+                  >—</strong
+                >
+              </span>
+            </button>
+            <button id="btnOpenImport" class="sidebar-subitem" type="button">
+              <span>📦</span>
+              <span class="sidebar-label">+ Importar JSON</span>
+            </button>
+            <button id="btnOpenSettings" class="sidebar-subitem" type="button">
+              <span>⚙️</span>
+              <span class="sidebar-label">Configurações</span>
+            </button>
+            <button id="btnOpenIntro" class="sidebar-subitem" type="button">
+              <span>?</span>
+              <span class="sidebar-label">Como Jogar</span>
+            </button>
+            <button
+              id="btnHeaderLogout"
+              class="sidebar-subitem text-rose-300 hover:bg-rose-950/50"
+              type="button"
+            >
+              <span>🚪</span>
+              <span class="sidebar-label">Sair</span>
+            </button>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <div
+      id="sidebarBackdrop"
+      class="fixed inset-0 z-30 bg-stone-950/65 backdrop-blur-xs hidden lg:hidden"
+    ></div>
+
+    <!-- SHELL PRINCIPAL -->
+    <div
+      id="appShell"
+      class="flex-1 min-w-0 flex flex-col lg:pl-[78px] transition-all duration-300"
+    >
+      <header
+        id="appHeader"
+        class="sticky top-0 z-20 bg-[#f6f3ec]/85 backdrop-blur-md border-b border-stone-900/10 hidden"
+      >
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <button
+              id="btnMobileMenu"
+              type="button"
+              class="lg:hidden w-9 h-9 rounded-xl border border-stone-300 bg-white flex items-center justify-center text-stone-800"
+              aria-label="Abrir menu"
+            >
+              ☰
+            </button>
+
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <span
+                class="font-mono uppercase text-[10px] tracking-widest text-stone-500 hidden sm:inline"
+                >Cargo</span
+              >
+              <strong
+                id="careerRole"
+                class="font-serif text-emerald-900 font-bold"
+                >Estagiário</strong
+              >
+              <span class="text-stone-300">/</span>
+              <span class="font-mono text-xs text-stone-700">
+                <strong id="careerXp">0</strong
+                ><span id="careerNextXp">/100</span> XP
+              </span>
+            </div>
+
+            <div
+              class="hidden md:block w-28 bg-stone-900/10 rounded-full h-1.5 overflow-hidden"
+            >
+              <div
+                id="careerBar"
+                class="bg-amber-500 h-full rounded-full transition-all duration-300"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <span
+              id="badgeStreak"
+              class="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-950 text-xs font-mono font-semibold"
+              >🔥 0</span
+            >
+            <span
+              id="badgeBank"
+              class="px-2.5 py-1 rounded-full bg-stone-900/10 text-stone-800 text-xs font-mono font-semibold"
+              >0/500</span
+            >
+            <span
+              id="careerWarnings"
+              class="text-xs tracking-tighter"
+              title="Advertências"
+              >⚪⚪⚪</span
+            >
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9"
+      >
+        <!-- 0. ACESSO -->
+        <section id="viewAuth" class="view">
+          <div
+            class="min-h-[84vh] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          >
+            <div class="lg:col-span-7 space-y-6">
+              <div
+                class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-stone-900/15 bg-white/70 text-stone-800 text-xs font-mono"
+              >
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                ZERO-COST • LGPD SEM E-MAIL • IA FORA DO RUNTIME
+              </div>
+
+              <h1
+                class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-stone-950 leading-[1.03]"
+              >
+                Contabilidade com
+                <span class="italic text-emerald-800">ritmo de estúdio</span>,
+                não de planilha.
+              </h1>
+
+              <p
+                class="text-stone-600 text-base sm:text-lg max-w-xl leading-relaxed"
+              >
+                Prepare-se para o CRC em uma
+                <strong>Trilha RPG (corte 60%)</strong> ou alterne para o
+                <strong>Modo Livre (SaaS)</strong>, com banco auditado no
+                Supabase e caderno de erros unificado.
+              </p>
+
+              <div
+                class="atelier-card p-5 max-w-xl flex items-center gap-5"
+                data-spotlight
+              >
+                <svg
+                  class="w-24 h-24 shrink-0 rounded-2xl bg-[#0b0f14] p-2.5 border border-stone-800"
+                  viewBox="0 0 120 120"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 94C38 86 48 64 64 56C80 48 90 28 104 22"
+                    stroke="#F59E0B"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-dasharray="5 5"
+                  />
+                  <rect
+                    x="14"
+                    y="82"
+                    width="22"
+                    height="22"
+                    rx="6"
+                    fill="#10B981"
+                    fill-opacity="0.22"
+                    stroke="#34D399"
+                  />
+                  <rect
+                    x="53"
+                    y="45"
+                    width="22"
+                    height="22"
+                    rx="6"
+                    fill="#F59E0B"
+                    fill-opacity="0.22"
+                    stroke="#FBBF24"
+                  />
+                  <circle cx="102" cy="24" r="10" fill="#F59E0B" />
+                  <path
+                    d="M98 24L101 27L107 21"
+                    stroke="#0b0f14"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <div class="space-y-1 text-xs sm:text-sm">
+                  <div
+                    class="font-mono uppercase tracking-wider text-[11px] text-amber-700 font-bold"
+                  >
+                    Pipeline Auditado
+                  </div>
+                  <p class="text-stone-700 leading-snug">
+                    Questões em lote no PostgreSQL + progresso em
+                    <code class="font-mono text-xs">RAW JSONB</code> + camadas
+                    <code class="font-mono text-xs"
+                      >lake_trusted/lake_refined</code
+                    >.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div
+                class="atelier-card p-6 sm:p-8 shadow-2xl shadow-stone-900/10"
+                data-spotlight
+              >
+                <div
+                  class="flex items-center justify-between border-b border-stone-900/10 pb-4 mb-6"
+                >
+                  <div>
+                    <span
+                      class="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500"
+                      >Acesso Direto</span
+                    >
+                    <h2 class="font-serif text-2xl font-bold text-stone-950">
+                      Entrar com seu ID
+                    </h2>
+                  </div>
+                  <span
+                    class="w-10 h-10 rounded-xl bg-[#0b0f14] text-amber-300 font-mono font-bold flex items-center justify-center"
+                    >ID</span
+                  >
+                </div>
+
+                <label
+                  for="authExistingIdInput"
+                  class="block text-xs font-mono uppercase tracking-wider text-stone-600 mb-2"
+                  >Chave única</label
+                >
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="authExistingIdInput"
+                    type="text"
+                    placeholder="CRC-2026-X9B2"
+                    class="flex-1 px-4 py-3 rounded-xl border border-stone-300 bg-white/90 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  />
+                  <button
+                    id="btnAuthLoginId"
+                    class="btn-primary py-3 px-6 shrink-0"
+                    type="button"
+                  >
+                    Entrar
+                  </button>
+                </div>
+                <p
+                  id="authErrorMsg"
+                  class="text-xs text-rose-700 mt-2.5 hidden"
+                ></p>
+
+                <div class="mt-6 pt-5 border-t border-stone-900/10">
+                  <details id="createAccountDetails">
+                    <summary
+                      class="text-xs font-semibold text-stone-600 hover:text-stone-950 cursor-pointer list-none flex items-center justify-between"
+                    >
+                      <span>Não tem um ID? Criar conta</span>
+                      <span class="font-mono text-amber-700">+</span>
+                    </summary>
+
+                    <div
+                      class="mt-3 p-4 rounded-2xl bg-stone-900/5 border border-stone-900/10 space-y-3"
+                    >
+                      <label
+                        class="flex items-start gap-2 text-[11px] text-stone-600 cursor-pointer"
+                      >
+                        <input
+                          id="chkConfirmLgpdId"
+                          type="checkbox"
+                          class="mt-0.5 rounded accent-emerald-700"
+                        />
+                        <span
+                          >Entendo que não há recuperação por e-mail (LGPD) e
+                          que devo guardar o ID gerado.</span
+                        >
+                      </label>
+
+                      <button
+                        id="btnAuthCreateId"
+                        type="button"
+                        class="btn-secondary w-full text-xs py-2.5"
+                      >
+                        Gerar ID Único
+                      </button>
+
+                      <div
+                        id="generatedIdBox"
+                        class="hidden p-3 rounded-xl bg-white border border-emerald-600/40 space-y-2"
+                      >
+                        <div class="flex items-center justify-between gap-2">
+                          <span
+                            id="generatedIdText"
+                            class="font-mono font-bold text-sm text-emerald-900"
+                            >CRC-2026-XXXX</span
+                          >
+                          <button
+                            id="btnCopyGeneratedId"
+                            type="button"
+                            class="btn-ghost text-xs py-1 px-2"
+                          >
+                            Copiar
+                          </button>
+                        </div>
+                        <p
+                          class="text-[11px] text-amber-950 bg-amber-500/15 p-2 rounded-lg"
+                        >
+                          Cole o código no campo acima para iniciar sua sessão.
+                        </p>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. ONBOARDING -->
+        <section id="viewIntro" class="view hidden">
+          <div
+            class="atelier-card max-w-4xl mx-auto p-6 sm:p-10"
+            data-spotlight
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="spec-pill">Onboarding • v2</span>
+              <span class="text-xs font-mono text-stone-600"
+                >ID ativo: <strong id="introUserId">—</strong></span
+              >
+            </div>
+            <h1 class="font-serif text-3xl font-bold text-stone-950">
+              Como funciona a sua jornada até o CRC
+            </h1>
+            <p class="text-stone-600 mt-2 text-sm sm:text-base">
+              Na execução de <strong>exercícios e simulados</strong>, as regras
+              ficam em selos discretos — e a avaliação final sai após as 4
+              atividades do ciclo.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-7 text-sm">
+              <div class="surface-tile">
+                <div class="font-bold">🏢 Escritório</div>
+                <p class="text-stone-600 mt-1">
+                  5 questões por setor com power-ups. Corte da trilha:
+                  <strong>60%</strong>.
+                </p>
+              </div>
+              <div class="surface-tile">
+                <div class="font-bold">⚡ Treino Rápido</div>
+                <p class="text-stone-600 mt-1">
+                  Ordem exata exigida. Corte: <strong>60%</strong>.
+                </p>
+              </div>
+              <div class="surface-tile">
+                <div class="font-bold">🗂️ Modo Projeto</div>
+                <p class="text-stone-600 mt-1">
+                  Dossiês interdisciplinares. Corte: <strong>60%</strong>.
+                </p>
+              </div>
+              <div class="surface-tile">
+                <div class="font-bold">🎯 Simulado CRC</div>
+                <p class="text-stone-600 mt-1">
+                  Sem power-ups. Corte oficial: <strong>50%</strong> (meta:
+                  <strong>70%</strong>).
+                </p>
+              </div>
+            </div>
+            <div class="mt-8 flex justify-end">
+              <button
+                id="btnStartJourney"
+                class="btn-primary px-7 py-3 w-full sm:w-auto"
+                type="button"
+              >
+                Entrar no Workspace →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. HOME -->
+        <section id="viewHome" class="view hidden space-y-7">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div
+              class="inline-flex rounded-full bg-stone-900/10 p-1 text-xs font-bold"
+            >
+              <button
+                id="btnModeTrail"
+                class="mode-switch active"
+                type="button"
+              >
+                🗺️ Modo Trilha (RPG)
+              </button>
+              <button id="btnModeFree" class="mode-switch" type="button">
+                ⚡ Modo Livre (SaaS)
+              </button>
+            </div>
+            <span id="modeHintText" class="text-xs font-mono text-stone-600">
+              Siga a trilha em ordem (mín. 60%) para liberar cada fase.
+            </span>
+          </div>
+
+          <div id="worldTrailView" class="world-map">
+            <div id="phaseMapBox"></div>
+          </div>
+
+          <div id="freeSaasSection" class="space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <span
+                  class="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-700 font-bold"
+                  >Diretório</span
+                >
+                <h2
+                  class="font-serif text-2xl sm:text-3xl font-bold text-stone-950"
+                >
+                  Setores do Escritório
+                </h2>
+              </div>
+              <p class="text-sm text-stone-600">
+                Casos contextualizados alimentados pela base auditada.
+              </p>
+            </div>
+            <div
+              id="subjectsGrid"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            ></div>
+          </div>
+        </section>
+
+        <!-- 3. BRIEFING -->
+        <section id="viewBriefing" class="view hidden">
+          <div class="max-w-4xl mx-auto space-y-4">
+            <button id="btnBriefingBack" class="btn-ghost" type="button">
+              ← Voltar aos Setores
+            </button>
+            <div class="atelier-card p-6 sm:p-8" data-spotlight>
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <span id="briefingBadge" class="spec-pill">Setor</span>
+                  <h2
+                    id="briefingTitle"
+                    class="font-serif text-2xl font-bold mt-2"
+                  >
+                    Briefing
+                  </h2>
+                </div>
+                <button
+                  id="btnBriefingLibrary"
+                  class="btn-secondary"
+                  type="button"
+                >
+                  📖 Apostila
+                </button>
+              </div>
+              <div
+                id="briefingCards"
+                class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5"
+              ></div>
+              <div class="mt-6 flex justify-end">
+                <button
+                  id="btnStartQuiz"
+                  class="btn-primary px-6 py-3 w-full sm:w-auto"
+                  type="button"
+                >
+                  Iniciar Caso do Dia →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. QUIZ -->
+        <section id="viewQuiz" class="view hidden">
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button
+                  id="btnQuitQuiz"
+                  class="btn-ghost text-xs sm:text-sm"
+                  type="button"
+                >
+                  ← Menu
+                </button>
+                <button
+                  id="btnPrevQuestion"
+                  class="btn-ghost text-xs sm:text-sm"
+                  type="button"
+                  disabled
+                >
+                  ‹ Anterior
+                </button>
+              </div>
+              <span
+                id="quizProgressLabel"
+                class="text-xs sm:text-sm font-mono font-semibold text-stone-700"
+                >Questão 1/5</span
+              >
+            </div>
+            <div
+              class="w-full bg-stone-900/10 rounded-full h-2 overflow-hidden"
+            >
+              <div
+                id="quizProgressBar"
+                class="bg-amber-500 h-full rounded-full transition-all duration-300"
+                style="width: 20%"
+              ></div>
+            </div>
+
+            <div class="atelier-card p-6 sm:p-8" data-spotlight>
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-4"
+              >
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="quizSubjectTag" class="spec-pill">Disciplina</span>
+                  <span id="quizSpecBadge" class="spec-pill"
+                    >Corte 60% • Gabarito estrito</span
+                  >
+                </div>
+                <div id="quizPowerups" class="flex flex-wrap gap-2">
+                  <button
+                    id="btnPower5050"
+                    class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-stone-300 bg-white hover:bg-stone-50 transition"
+                    type="button"
+                  >
+                    ⚖️ 50/50
+                  </button>
+                  <button
+                    id="btnPowerHint"
+                    class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-stone-300 bg-white hover:bg-stone-50 transition"
+                    type="button"
+                  >
+                    💡 Dica
+                  </button>
+                </div>
+              </div>
+
+              <p
+                id="quizQuestionText"
+                class="text-stone-950 font-medium text-sm sm:text-base leading-relaxed whitespace-pre-line"
+              ></p>
+              <div
+                id="quizHintBox"
+                class="hidden mt-4 p-4 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-950 text-sm"
+              ></div>
+              <div id="quizOptions" class="grid gap-2.5 mt-5"></div>
+              <div id="quizFeedback" class="hidden mt-5"></div>
+
+              <div class="mt-6 flex justify-end">
+                <button
+                  id="btnNextQuestion"
+                  class="btn-primary hidden w-full sm:w-auto"
+                  type="button"
+                >
+                  Próxima Questão →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. RESULTADO -->
+        <section id="viewResult" class="view hidden">
+          <div
+            class="atelier-card max-w-2xl mx-auto p-6 sm:p-8 text-center"
+            data-spotlight
+          >
+            <div id="resultEmoji" class="text-5xl mb-2">🎉</div>
+            <h2 id="resultTitle" class="font-serif text-2xl font-bold">
+              Resultado
+            </h2>
+            <p id="resultSubtitle" class="text-sm text-stone-600 mt-1"></p>
+            <div class="grid grid-cols-3 gap-3 my-6">
+              <div class="surface-tile">
+                <div class="text-[11px] font-mono text-stone-500">Acertos</div>
+                <div id="resultScore" class="text-lg font-bold font-mono">
+                  0/5
+                </div>
+              </div>
+              <div class="surface-tile">
+                <div class="text-[11px] font-mono text-stone-500">XP</div>
+                <div
+                  id="resultXp"
+                  class="text-lg font-bold font-mono text-emerald-800"
+                >
+                  +0
+                </div>
+              </div>
+              <div class="surface-tile">
+                <div class="text-[11px] font-mono text-stone-500">
+                  Advertências
+                </div>
+                <div id="resultWarn" class="text-lg font-bold font-mono">
+                  0/3
+                </div>
+              </div>
+            </div>
+            <div
+              id="resultMessage"
+              class="surface-tile text-left text-sm text-stone-700 mb-6"
+            ></div>
+            <div class="flex flex-col sm:flex-row justify-center gap-2">
+              <button id="btnResultHome" class="btn-primary" type="button">
+                Voltar ao Workspace
+              </button>
+              <button id="btnResultRetry" class="btn-secondary" type="button">
+                Refazer
+              </button>
+              <button id="btnResultReview" class="btn-ghost" type="button">
+                Caderno de Erros
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. TREINO RÁPIDO -->
+        <section id="viewDrill" class="view hidden">
+          <div id="drillMenu" class="space-y-5">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold">
+                  ⚡ Treino Rápido
+                </h2>
+                <p class="text-sm text-stone-600">
+                  Fixação rápida com +15 XP por acerto.
+                </p>
+              </div>
+              <span class="spec-pill">Corte 60% • Ordem exata exigida</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <button
+                onclick="startDrillSession('all')"
+                class="atelier-card p-5 text-left"
+                data-spotlight
+                type="button"
+              >
+                <div class="text-2xl mb-2">🎲</div>
+                <div class="font-bold">Sessão Mista</div>
+                <div class="text-xs text-stone-600 mt-1">Todos os formatos</div>
+              </button>
+              <button
+                onclick="startDrillSession('wordbank')"
+                class="atelier-card p-5 text-left"
+                data-spotlight
+                type="button"
+              >
+                <div class="text-2xl mb-2">🧩</div>
+                <div class="font-bold">Banco de Palavras</div>
+                <div class="text-xs text-stone-600 mt-1">Lançamento exato</div>
+              </button>
+              <button
+                onclick="startDrillSession('gap')"
+                class="atelier-card p-5 text-left"
+                data-spotlight
+                type="button"
+              >
+                <div class="text-2xl mb-2">✍️</div>
+                <div class="font-bold">Complete a Lacuna</div>
+                <div class="text-xs text-stone-600 mt-1">Termos técnicos</div>
+              </button>
+              <button
+                onclick="startDrillSession('tf')"
+                class="atelier-card p-5 text-left"
+                data-spotlight
+                type="button"
+              >
+                <div class="text-2xl mb-2">⚖️</div>
+                <div class="font-bold">Mito ou Regra?</div>
+                <div class="text-xs text-stone-600 mt-1">Verdadeiro/Falso</div>
+              </button>
+            </div>
+          </div>
+          <div id="drillArena" class="hidden max-w-3xl mx-auto"></div>
+        </section>
+
+        <!-- 7. MODO PROJETO -->
+        <section id="viewProject" class="view hidden">
+          <div id="projectContainer"></div>
+        </section>
+
+        <!-- 8. SIMULADO CRC -->
+        <section id="viewSimulado" class="view hidden">
+          <div id="simuladoContainer" class="max-w-3xl mx-auto"></div>
+        </section>
+
+        <!-- 9. BIBLIOTECA -->
+        <section id="viewLibrary" class="view hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">
+              📖 Biblioteca
+            </h2>
+            <button id="btnLibraryBack" class="btn-ghost" type="button">
+              ← Voltar
+            </button>
+          </div>
+          <div id="libraryTabs" class="flex flex-wrap gap-2"></div>
+          <div
+            id="libraryContent"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+          ></div>
+        </section>
+
+        <!-- 10. REVISÃO -->
+        <section id="viewReview" class="view hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold">
+                📝 Caderno de Erros
+              </h2>
+              <p class="text-sm text-stone-600">
+                Revisão consolidada de falhas em casos, treinos e projetos.
+              </p>
+            </div>
+            <button id="btnReviewBack" class="btn-ghost" type="button">
+              ← Voltar
+            </button>
+          </div>
+          <div
+            id="reviewList"
+            class="grid grid-cols-1 lg:grid-cols-2 gap-4"
+          ></div>
+        </section>
+
+        <!-- 11. INDICADORES -->
+        <section id="viewMetrics" class="view hidden">
+          <div id="metricsContainer"></div>
+        </section>
+
+        <!-- 12. AVALIAÇÃO DE DESEMPENHO (PÓS-CICLO) -->
+        <section id="viewEvaluation" class="view hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="btnEvaluationBack" class="btn-ghost" type="button">
+              ← Menu Inicial
+            </button>
+            <span class="spec-pill">Avaliação após 4 atividades</span>
+          </div>
+          <div
+            id="evaluationContainer"
+            class="max-w-3xl mx-auto space-y-4"
+          ></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODAIS -->
+    <div id="importModal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-serif font-bold text-lg">
+            📦 Importar Pacote Local (JSON)
+          </h3>
+          <button
+            id="btnCloseImport"
+            class="text-stone-400 hover:text-stone-800 text-xl"
+            type="button"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="text-xs text-stone-600">
+          Uso temporário de validação. A fonte oficial da v2 é o Supabase.
+        </p>
+        <textarea id="importTextarea" class="modal-textarea"></textarea>
+        <div class="flex justify-end gap-2">
+          <button id="btnCancelImport" class="btn-ghost" type="button">
+            Cancelar
+          </button>
+          <button id="btnConfirmImport" class="btn-primary" type="button">
+            Importar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="idModal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-serif font-bold text-lg">
+            🪪 Chave de Acesso (LGPD)
+          </h3>
+          <button
+            id="btnCloseIdModal"
+            class="text-stone-400 hover:text-stone-800 text-xl"
+            type="button"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="text-xs text-stone-600 mb-3">
+          Sem e-mail nem recuperação automática. Guarde este ID para retomar.
+        </p>
+        <div class="surface-tile flex items-center justify-between mb-4">
+          <div>
+            <div class="text-[11px] font-mono text-stone-500">ID Atual</div>
+            <div id="modalCurrentId" class="font-mono font-bold">—</div>
+          </div>
+          <button id="btnCopyId" class="btn-secondary text-xs" type="button">
+            Copiar
+          </button>
+        </div>
+        <button
+          id="btnLogoutId"
+          class="btn-ghost w-full text-xs border border-rose-300 text-rose-800 hover:bg-rose-50"
+          type="button"
+        >
+          🚪 Sair / Trocar ID
+        </button>
+      </div>
+    </div>
+
+    <div id="settingsModal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-serif font-bold text-lg">⚙️ Configurações</h3>
+          <button
+            id="btnCloseSettings"
+            class="text-stone-400 hover:text-stone-800 text-xl"
+            type="button"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="space-y-4 text-sm">
+          <div>
+            <label
+              class="block text-xs font-mono uppercase text-stone-500 mb-1.5"
+              >Tema</label
+            >
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                data-theme-choice="light"
+                class="setting-chip"
+                type="button"
+              >
+                ☀️ Atelier Claro
+              </button>
+              <button
+                data-theme-choice="dark"
+                class="setting-chip"
+                type="button"
+              >
+                🌙 Obsidiana
+              </button>
+            </div>
+          </div>
+          <div>
+            <label
+              class="block text-xs font-mono uppercase text-stone-500 mb-1.5"
+              >Fonte</label
+            >
+            <div class="grid grid-cols-3 gap-2">
+              <button data-font-choice="sm" class="setting-chip" type="button">
+                Pequena
+              </button>
+              <button data-font-choice="md" class="setting-chip" type="button">
+                Normal
+              </button>
+              <button data-font-choice="lg" class="setting-chip" type="button">
+                Grande
+              </button>
+            </div>
+          </div>
+          <div class="surface-tile flex items-center justify-between">
+            <div>
+              <div class="font-semibold">Reduzir animações</div>
+              <div class="text-xs text-stone-600">
+                Desativa spotlight e transições longas
+              </div>
+            </div>
+            <input
+              id="toggleReducedMotion"
+              type="checkbox"
+              class="w-4 h-4 accent-emerald-700 cursor-pointer"
+            />
+          </div>
+          <div class="pt-2 border-t border-stone-200 grid grid-cols-2 gap-2">
+            <button
+              id="btnExportBackup"
+              class="btn-secondary text-xs py-2"
+              type="button"
+            >
+              💾 Backup (.json)
+            </button>
+            <button
+              id="btnResetProgress"
+              class="btn-ghost text-xs py-2 border border-rose-300 text-rose-800 hover:bg-rose-50"
+              type="button"
+            >
+              🗑️ Resetar
+            </button>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-end">
+          <button
+            id="btnDoneSettings"
+            class="btn-primary text-sm"
+            type="button"
+          >
+            Concluir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="toast"
+      class="fixed bottom-5 right-5 z-50 hidden bg-[#0b0f14] text-stone-100 text-sm px-4 py-2.5 rounded-2xl shadow-2xl border border-amber-400/30"
+    ></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

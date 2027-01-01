@@ -1,0 +1,15 @@
+# Editor e sistema operacional
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Dependências e builds locais
+node_modules/
+dist/
+*.log
+
+# Backups locais e segredos
+backup_*.json
+*.env
+*.env.*
+!*.env.example
