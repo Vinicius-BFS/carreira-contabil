@@ -219,11 +219,11 @@ html[data-motion="reduced"] *::after {
     transform 0.15s ease,
     background-color 0.15s ease;
 }
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background: #1c1917;
   transform: translateY(-1px);
 }
-.btn-primary:active {
+.btn-primary:active:not(:disabled) {
   transform: scale(0.985);
 }
 
@@ -238,7 +238,7 @@ html[data-motion="reduced"] *::after {
     border-color 0.15s ease,
     background-color 0.15s ease;
 }
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
   border-color: #78716c;
   background: #fafaf9;
 }
@@ -252,9 +252,18 @@ html[data-motion="reduced"] *::after {
     background-color 0.15s ease,
     color 0.15s ease;
 }
-.btn-ghost:hover {
+.btn-ghost:hover:not(:disabled) {
   background: rgba(28, 25, 23, 0.06);
   color: #1c1917;
+}
+
+button:disabled,
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .option-btn {
@@ -525,4 +534,13 @@ html[data-theme="dark"] .eval-band-bar span {
 }
 .eval-band-bar .band-active-gold {
   background: #f59e0b;
+}
+
+@media (max-width: 639px) {
+  #appHeader .max-w-7xl {
+    height: auto;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    flex-wrap: wrap;
+  }
 }
