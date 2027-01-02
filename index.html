@@ -298,13 +298,13 @@
               title="Vidas restantes"
               >❤️❤️❤️</span
             >
-            <button
+            <!-- <button
               id="btnRefreshHandout"
               type="button"
               class="btn-secondary text-xs py-1.5 px-3"
             >
               Atualizar Apostila
-            </button>
+            </button> -->
             <button
               id="btnResetGame"
               type="button"
@@ -1111,12 +1111,24 @@
         <!-- 9. BIBLIOTECA -->
         <section id="viewLibrary" class="view hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold">
-              📖 Biblioteca
-            </h2>
-            <button id="btnLibraryBack" class="btn-ghost" type="button">
-              ← Voltar
-            </button>
+            <div class="flex items-center gap-3">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold">
+                📖 Biblioteca
+              </h2>
+              <span id="libraryUpdatedAt" class="count-pill">Base inicial</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                id="btnRefreshHandout"
+                type="button"
+                class="btn-secondary text-xs py-1.5 px-3"
+              >
+                Atualizar Apostila
+              </button>
+              <button id="btnLibraryBack" class="btn-ghost" type="button">
+                ← Voltar
+              </button>
+            </div>
           </div>
           <div id="libraryTabs" class="flex flex-wrap gap-2"></div>
           <div
