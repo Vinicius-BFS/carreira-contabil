@@ -92,6 +92,220 @@ const APP_SUBJECTS =
         },
       ];
 
+const CURATED_CRC_QUESTIONS = [
+  {
+    id: "CRC-CUR-GER-01",
+    subjectId: "geral",
+    difficulty: "intermediario",
+    topic: "CPC 16 — Estoques e VRL",
+    text: "Uma empresa comercial adquiriu mercadorias para revenda por R$ 120.000,00 (já líquidos de tributos recuperáveis) e pagou R$ 6.000,00 de frete até o depósito. No balanço, o valor realizável líquido estimado é de R$ 122.000,00. Segundo o CPC 16, qual valor deve constar no ativo?",
+    options: [
+      "R$ 122.000,00, pois o VRL supera o custo total de aquisição.",
+      "R$ 126.000,00, mantendo o custo histórico integral sem teste de perda.",
+      "R$ 120.000,00, excluindo o frete por ser gasto operacional.",
+      "R$ 114.000,00, deduzindo o frete em duplicidade.",
+    ],
+    answer: 0,
+    hint: "CPC 16: mensurar pelo menor valor entre custo (126k) e VRL (122k).",
+    summary: {
+      rule: "CPC 16 — Custo de aquisição inclui frete; mensura-se pelo menor entre custo e VRL.",
+    },
+  },
+  {
+    id: "CRC-CUR-GER-02",
+    subjectId: "geral",
+    difficulty: "intermediario",
+    topic: "CPC 27 — Início da Depreciação",
+    text: "Uma indústria concluiu a instalação e os testes de uma máquina em 10 de outubro, deixando-a pronta e disponível para uso. A produção efetiva só começou em 2 de janeiro do ano seguinte. Conforme o CPC 27, quando inicia a depreciação?",
+    options: [
+      "Em 10 de outubro, quando o ativo se tornou disponível para uso.",
+      "Em 2 de janeiro, na primeira saída de produto acabado.",
+      "No encerramento do exercício social, por regime de caixa.",
+      "Apenas após a quitação integral do fornecedor.",
+    ],
+    answer: 0,
+    hint: "A depreciação começa quando o ativo está disponível para uso, não quando entra em operação.",
+    summary: {
+      rule: "CPC 27 — Depreciação inicia quando o ativo está no local e condições para operar.",
+    },
+  },
+  {
+    id: "CRC-CUR-GER-03",
+    subjectId: "geral",
+    difficulty: "intermediario",
+    topic: "CPC 25 — Provisões e Contingências",
+    text: "Uma entidade responde a ação trabalhista com perda avaliada como possível pelos advogados, mas sem estimativa confiável do desembolso. Qual é o tratamento contábil adequado?",
+    options: [
+      "Divulgar em nota explicativa, sem reconhecer provisão no passivo.",
+      "Reconhecer provisão pelo valor nominal pedido na inicial.",
+      "Baixar contra reserva de lucros no patrimônio líquido.",
+      "Registrar receita contingente no resultado do exercício.",
+    ],
+    answer: 0,
+    hint: "Passivo contingente possível sem estimativa confiável não vira provisão.",
+    summary: {
+      rule: "CPC 25 — Contingência possível exige divulgação em nota, não provisão.",
+    },
+  },
+  {
+    id: "CRC-CUR-CUS-01",
+    subjectId: "custos",
+    difficulty: "intermediario",
+    topic: "Custeio por Absorção x Variável",
+    text: "Em um período em que a produção supera as vendas e há custos fixos indiretos de fabricação, qual efeito costuma ocorrer na comparação entre custeio por absorção e custeio variável?",
+    options: [
+      "O lucro líquido pelo custeio por absorção tende a ser maior, pois parte dos custos fixos fica no estoque.",
+      "O custeio variável sempre apresenta lucro maior quando há aumento de estoque.",
+      "Ambos produzem exatamente o mesmo lucro líquido em qualquer nível de estoque.",
+      "O custeio por absorção exclui depreciação fabril do custo do produto.",
+    ],
+    answer: 0,
+    hint: "Estoque crescendo = custos fixos retidos no ativo no custeio por absorção.",
+    summary: {
+      rule: "Absorção aloca custos fixos aos estoques; se produção > vendas, lucro tende a ser maior.",
+    },
+  },
+  {
+    id: "CRC-CUR-CUS-02",
+    subjectId: "custos",
+    difficulty: "basico",
+    topic: "Margem de Contribuição e PE",
+    text: "Um produto tem preço de venda de R$ 100,00, custos e despesas variáveis de R$ 60,00 por unidade e custos/despesas fixas mensais de R$ 20.000,00. Qual é o ponto de equilíbrio contábil em unidades?",
+    options: [
+      "500 unidades.",
+      "200 unidades.",
+      "333 unidades.",
+      "1.000 unidades.",
+    ],
+    answer: 0,
+    hint: "MC unitária = 100 - 60 = 40; PE = 20.000 / 40.",
+    summary: {
+      rule: "PE Contábil = Gastos Fixos / Margem de Contribuição unitária.",
+    },
+  },
+  {
+    id: "CRC-CUR-TRI-01",
+    subjectId: "tributaria",
+    difficulty: "intermediario",
+    topic: "LALUR — Adições e Exclusões",
+    text: "Na apuração do Lucro Real, uma multa por infração fiscal de natureza não dedutível foi lançada como despesa no resultado contábil. Qual é o tratamento correto no e-Lalur/LALUR?",
+    options: [
+      "Adicionar o valor ao lucro líquido contábil para formar o lucro real.",
+      "Excluir o valor do lucro líquido contábil para reduzir o IRPJ.",
+      "Compensar diretamente contra saldo negativo de CSLL de períodos anteriores.",
+      "Registrar como receita financeira tributável.",
+    ],
+    answer: 0,
+    hint: "Despesa indedutível na contabilidade precisa ser adicionada para compor o lucro real.",
+    summary: {
+      rule: "Diferenças permanentes desfavoráveis exigem adição no LALUR.",
+    },
+  },
+  {
+    id: "CRC-CUR-TRI-02",
+    subjectId: "tributaria",
+    difficulty: "intermediario",
+    topic: "CPC 32 — Tributos Diferidos",
+    text: "Qual situação caracteriza uma diferença temporária tributável na apuração de tributos sobre o lucro?",
+    options: [
+      "Reconhecimento fiscal acelerado de depreciação em relação ao critério societário.",
+      "Multa punitiva por infração ambiental sem dedutibilidade fiscal futura.",
+      "Receita de dividendos isentos de tributação em caráter definitivo.",
+      "Doação recebida sem contrapartida fora do escopo tributário.",
+    ],
+    answer: 0,
+    hint: "Diferença temporária reverte no futuro; diferença permanente não reverte.",
+    summary: {
+      rule: "CPC 32 — Depreciação acelerada fiscal gera passivo fiscal diferido.",
+    },
+  },
+  {
+    id: "CRC-CUR-PUB-01",
+    subjectId: "publica",
+    difficulty: "basico",
+    topic: "Lei 4.320/64 — Estágios da Despesa",
+    text: "No setor público, o ato emanado de autoridade competente que cria para o Estado obrigação de pagamento pendente de implemento de condição corresponde a qual estágio?",
+    options: ["Empenho.", "Liquidação.", "Pagamento.", "Lançamento."],
+    answer: 0,
+    hint: "Reserva a dotação e cria a obrigação formal antes da verificação do direito do credor.",
+    summary: {
+      rule: "Lei 4.320/64, art. 58 — Empenho é o primeiro estágio da despesa orçamentária.",
+    },
+  },
+  {
+    id: "CRC-CUR-PUB-02",
+    subjectId: "publica",
+    difficulty: "intermediario",
+    topic: "Restos a Pagar e Liquidação",
+    text: "Em contabilidade pública, as despesas empenhadas e já verificadas quanto ao direito adquirido pelo credor, mas não pagas até 31 de dezembro, são inscritas como:",
+    options: [
+      "Restos a pagar processados.",
+      "Restos a pagar não processados.",
+      "Operações de crédito de curto prazo.",
+      "Receitas extraorçamentárias a realizar.",
+    ],
+    answer: 0,
+    hint: "Já houve liquidação; falta apenas o pagamento.",
+    summary: {
+      rule: "Despesas liquidadas e não pagas no exercício compõem restos a pagar processados.",
+    },
+  },
+  {
+    id: "CRC-CUR-AUD-01",
+    subjectId: "auditoria",
+    difficulty: "intermediario",
+    topic: "NBC TA 705 — Modificação de Opinião",
+    text: "Ao concluir a auditoria, o auditor identifica distorções relevantes, mas não generalizadas, nas demonstrações contábeis. Qual tipo de opinião deve ser emitida?",
+    options: [
+      "Opinião com ressalva.",
+      "Opinião adversa.",
+      "Abstenção de opinião.",
+      "Opinião não modificada com parágrafo de ênfase.",
+    ],
+    answer: 0,
+    hint: "Relevante e não generalizada = ressalva; generalizada = adversa ou abstenção.",
+    summary: {
+      rule: "NBC TA 705 — Distorção relevante não generalizada enseja opinião com ressalva.",
+    },
+  },
+  {
+    id: "CRC-CUR-AUD-02",
+    subjectId: "auditoria",
+    difficulty: "basico",
+    topic: "NBC TA 500 — Evidência de Auditoria",
+    text: "Segundo as normas de auditoria, qual fonte de evidência tende a ser mais confiável?",
+    options: [
+      "Evidência obtida diretamente de fontes externas independentes da entidade.",
+      "Cópia simples de documento interno emitida pelo setor financeiro.",
+      "Relato verbal informal do responsável pela contabilidade.",
+      "Estimativa não documentada apresentada em reunião.",
+    ],
+    answer: 0,
+    hint: "Independência e origem externa aumentam a confiabilidade da evidência.",
+    summary: {
+      rule: "NBC TA 500 — Evidência externa obtida diretamente pelo auditor tem maior confiabilidade.",
+    },
+  },
+  {
+    id: "CRC-CUR-ETI-01",
+    subjectId: "etica",
+    difficulty: "basico",
+    topic: "NBC PG 01 — Sigilo Profissional",
+    text: "De acordo com as normas de ética profissional do contador, o dever de sigilo sobre informações obtidas no exercício da profissão:",
+    options: [
+      "Permanece mesmo após o encerramento do contrato, salvo exceções legais ou autorização.",
+      "Cessa automaticamente no dia seguinte à entrega da última declaração.",
+      "Pode ser flexibilizado em conversas informais com colegas de outro escritório.",
+      "Não se aplica a dados financeiros de pessoas jurídicas.",
+    ],
+    answer: 0,
+    hint: "O sigilo protege a relação fiduciária e só cede diante de dever legal, defesa própria ou autorização.",
+    summary: {
+      rule: "NBC PG 01 — O sigilo profissional é regra contínua, ressalvadas hipóteses legais.",
+    },
+  },
+];
+
 const LIBRARY_CARDS_BY_SUBJECT = {
   geral: [
     {
@@ -522,7 +736,7 @@ function safeUuid() {
 function cleanDisplayText(text) {
   return String(text || "")
     .replace(/^\[[^\]]*BATCH[^\]]*\]\s*/i, "")
-    .replace(/\b(BATCH-[A-Z0-9-]+|Q-[A-Z0-9-]+|#\d+)\b/gi, "")
+    .replace(/\b(BATCH-[A-Z0-9-]+|Q-[A-Z0-9-]+|Q-V2-\s*\d+|#\d+)\b/gi, "")
     .replace(/\s*\|\s*/g, " • ")
     .replace(/\s+/g, " ")
     .trim();
@@ -547,6 +761,31 @@ function isLowQualityQuestion(q) {
     joined.includes("sem base normativa") ||
     joined.includes("divergência interna");
   return hasTrash && opts.filter(Boolean).length <= 4;
+}
+
+function curateOfficeQuestionPool(rawQuestions = []) {
+  const normalized = (Array.isArray(rawQuestions) ? rawQuestions : [])
+    .map(normalizeQuestionItem)
+    .filter(Boolean);
+
+  const byFingerprint = new Map();
+  for (const q of normalized) {
+    if (isLowQualityQuestion(q)) continue;
+    const fp = normalizeStemFingerprint(q);
+    if (!fp || byFingerprint.has(fp)) continue;
+    byFingerprint.set(fp, q);
+  }
+
+  const deduped = Array.from(byFingerprint.values());
+  const existingIds = new Set(deduped.map((q) => q.id));
+
+  for (const item of CURATED_CRC_QUESTIONS) {
+    if (!existingIds.has(item.id)) {
+      deduped.push(normalizeQuestionItem(item));
+    }
+  }
+
+  return deduped;
 }
 
 function getTodayKey() {
@@ -601,13 +840,7 @@ function normalizeQuestionItem(q) {
 }
 
 function pickRandomQuestions(pool, count, seenIds = []) {
-  const cleanPool = (Array.isArray(pool) ? pool : [])
-    .map(normalizeQuestionItem)
-    .filter(Boolean);
-
-  const preferredPool = cleanPool.filter((q) => !isLowQualityQuestion(q));
-  const sourcePool = preferredPool.length >= count ? preferredPool : cleanPool;
-
+  const cleanPool = curateOfficeQuestionPool(pool);
   const seenSet = new Set([
     ...(seenIds || []).map(String),
     ...(state?.recentQuestionKeys || []).map(String),
@@ -615,7 +848,7 @@ function pickRandomQuestions(pool, count, seenIds = []) {
   ]);
 
   const byFingerprint = new Map();
-  for (const q of shuffleArray(sourcePool)) {
+  for (const q of shuffleArray(cleanPool)) {
     const fp = normalizeStemFingerprint(q);
     if (!fp) continue;
     if (!byFingerprint.has(fp)) byFingerprint.set(fp, q);
@@ -631,19 +864,8 @@ function pickRandomQuestions(pool, count, seenIds = []) {
 
   const picked = [...shuffleArray(fresh), ...shuffleArray(fallback)].slice(
     0,
-    Math.min(count, uniqueCandidates.length || sourcePool.length),
+    Math.min(count, uniqueCandidates.length || cleanPool.length),
   );
-
-  if (picked.length < Math.min(count, sourcePool.length)) {
-    const usedKeys = new Set(picked.map(getQuestionKey));
-    for (const q of shuffleArray(sourcePool)) {
-      const k = getQuestionKey(q);
-      if (usedKeys.has(k)) continue;
-      usedKeys.add(k);
-      picked.push(q);
-      if (picked.length >= Math.min(count, sourcePool.length)) break;
-    }
-  }
 
   if (state) {
     const nextRecent = new Set(state.recentQuestionKeys || []);
@@ -887,6 +1109,7 @@ function updateHud() {
     warnEl.textContent =
       "❤️".repeat(remainingLives) +
       "🖤".repeat(Math.max(0, APP_RULES.maxWarnings - remainingLives));
+    warnEl.title = `Vidas restantes (${state.mode === "free" ? "Modo Livre" : "Modo Trilha"}): ${remainingLives}/${APP_RULES.maxWarnings}`;
   }
 
   const badge = document.getElementById("reviewBadge");
@@ -1021,7 +1244,7 @@ async function updateHandoutFromBank() {
     ]);
 
     if (Array.isArray(questions) && questions.length > 0) {
-      cloudQuestions = questions.map(normalizeQuestionItem).filter(Boolean);
+      cloudQuestions = curateOfficeQuestionPool(questions);
     }
     if (Array.isArray(projects)) {
       cloudProjects = projects;
@@ -1107,7 +1330,7 @@ async function enterAppWithUser(userId) {
 
   state = {
     ...merged,
-    mode: "trail", // Sempre inicia no Modo Trilha conforme combinado
+    mode: merged.mode === "free" ? "free" : "trail",
     roleIndex: roleIdx,
     lastRoleIndex: roleIdx,
     prefs: { ...base.prefs, ...(merged.prefs || {}) },
@@ -1241,15 +1464,15 @@ function renderPhaseMap() {
         .map((s) => {
           const unlocked = isTrailStepUnlocked(s.id);
           return `
-          <button type="button" data-trail-step="${s.id}" class="trail-node text-left border ${s.elevated ? "step-elevated" : ""} ${unlocked ? "unlocked current bg-white/10 border-amber-400/40 text-white" : "bg-black/30 border-white/10 text-stone-400 opacity-75"}">
-            <div class="flex items-center justify-between text-xs font-mono mb-2">
-              <span>${unlocked ? "🟢 Liberado" : "🔒 Bloqueado"}</span>
-              <span>Corte ${s.rule}</span>
-            </div>
-            <div class="font-bold text-sm">${s.title}</div>
-            <div class="text-xs font-mono mt-1 text-amber-300">Melhor: ${s.pct}%</div>
-          </button>
-        `;
+            <button type="button" data-trail-step="${s.id}" class="trail-node text-left border ${s.elevated ? "step-elevated" : ""} ${unlocked ? "unlocked current bg-white/10 border-amber-400/40 text-white" : "bg-black/30 border-white/10 text-stone-400 opacity-75"}">
+              <div class="flex items-center justify-between text-xs font-mono mb-2">
+                <span>${unlocked ? "🟢 Liberado" : "🔒 Bloqueado"}</span>
+                <span>Corte ${s.rule}</span>
+              </div>
+              <div class="font-bold text-sm">${s.title}</div>
+              <div class="text-xs font-mono mt-1 text-amber-300">Melhor: ${s.pct}%</div>
+            </button>
+          `;
         })
         .join("")}
     </div>
@@ -1258,8 +1481,9 @@ function renderPhaseMap() {
   box.querySelectorAll("[data-trail-step]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const step = btn.dataset.trailStep;
-      if (!isTrailStepUnlocked(step))
+      if (!isTrailStepUnlocked(step)) {
         return showToast("Conclua 100% da etapa anterior no Modo Trilha.");
+      }
       if (step === "case") switchView("viewHome", "tabEscritorio");
       else if (step === "drill") switchView("viewDrill", "tabDrill");
       else if (step === "project") {
@@ -1281,7 +1505,7 @@ function formatQuestionCount(count) {
 function renderSubjectsGrid() {
   const grid = document.getElementById("subjectsGrid");
   if (!grid) return;
-  const allQ = getAllQuestions();
+  const allQ = curateOfficeQuestionPool(getAllQuestions());
   grid.innerHTML = APP_SUBJECTS.map((sub) => {
     const count = allQ.filter((q) => q.subjectId === sub.id).length;
     const best = state.bestCasePct?.[sub.id] || 0;
@@ -1326,7 +1550,8 @@ function renderHome() {
 function openBriefing(subjectId) {
   const sub = APP_SUBJECTS.find((s) => s.id === subjectId);
   if (!sub) return;
-  const pool = getAllQuestions().filter((q) => q.subjectId === subjectId);
+  const curatedAll = curateOfficeQuestionPool(getAllQuestions());
+  const pool = curatedAll.filter((q) => q.subjectId === subjectId);
   if (!pool.length)
     return showToast("Nenhuma questão ativa encontrada para este setor.");
 
@@ -1371,7 +1596,7 @@ function renderQuizQuestion() {
   document.getElementById("quizProgressBar").style.width =
     `${((quizSession.index + 1) / total) * 100}%`;
   document.getElementById("quizSubjectTag").textContent =
-    `${cleanDisplayText(q.topic || q.subjectId)}`;
+    `${cleanDisplayText(q.topic || q.subjectId)} • ${q.difficulty}`;
   document.getElementById("quizSpecBadge").textContent = quizSession.isSimulado
     ? `Corte ${APP_RULES.simuladoPassPct}% • Meta ${APP_RULES.simuladoTargetPct}% • Sem power-ups`
     : `Corte ${APP_RULES.trailPassPct}% • ${state.mode === "free" ? "Modo Livre" : "Modo Trilha"}`;
@@ -1413,7 +1638,7 @@ function renderQuizQuestion() {
   } else if (savedIdx !== undefined) {
     const ok = savedIdx === q.answer;
     fb.classList.remove("hidden");
-    fb.innerHTML = `<div class="surface-tile ${ok ? "border-emerald-600/40" : "border-rose-500/40"}"><div class="font-bold text-sm">${ok ? "✅ Resposta registrada" : "❌ Erro registrado (-1 vida) • Caderno de Erros"}</div></div>`;
+    fb.innerHTML = `<div class="surface-tile ${ok ? "border-emerald-600/40" : "border-rose-500/40"}"><div class="font-bold text-sm">${ok ? "✅ Resposta registrada" : "❌ Erro registrado (-1 vida) • Caderno de Erros"}</div><p class="text-xs text-stone-600 mt-1">${cleanDisplayText(q.summary?.rule || q.hint || "")}</p></div>`;
     nextBtn.textContent =
       quizSession.index + 1 < total
         ? "Próxima Questão →"
@@ -1458,23 +1683,29 @@ async function handleQuizAnswer(choiceIdx) {
     chosen_option: choiceIdx,
     is_correct: ok,
   });
+
   if (
     q.questionSk &&
     currentUserId &&
     typeof registrarTentativaLake === "function"
   ) {
-    await registrarTentativaLake({
-      session_id: state.sessionId,
-      user_ref: currentUserId,
-      cycle_num: state.cycleNum || 1,
-      activity_type: quizSession.isSimulado ? "simulado" : "case",
-      question_sk: q.questionSk,
-      difficulty_code: q.difficulty,
-      chosen_option: choiceIdx,
-      is_correct: ok,
-      response_time_ms: 0,
-    });
+    try {
+      await registrarTentativaLake({
+        session_id: state.sessionId,
+        user_ref: currentUserId,
+        cycle_num: state.cycleNum || 1,
+        activity_type: quizSession.isSimulado ? "simulado" : "case",
+        question_sk: q.questionSk,
+        difficulty_code: q.difficulty,
+        chosen_option: choiceIdx,
+        is_correct: ok,
+        response_time_ms: 0,
+      });
+    } catch {
+      // Mantém persistência local
+    }
   }
+
   updateHud();
   await persistState();
   renderQuizQuestion();
@@ -1508,6 +1739,11 @@ async function finishQuiz() {
     if (state.mode === "trail") state.cycleActivities.case = true;
   }
 
+  if (state.mode === "free" && !passed) {
+    state.warnings = Math.min(APP_RULES.maxWarnings, (state.warnings || 0) + 1);
+    if (state.warnings >= APP_RULES.maxWarnings) state.gameStatus = "gameover";
+  }
+
   await persistState();
   updateHud();
 
@@ -1527,7 +1763,9 @@ async function finishQuiz() {
   document.getElementById("resultWarn").textContent =
     `${remainingLives}/${APP_RULES.maxWarnings} ❤️`;
   document.getElementById("resultMessage").textContent =
-    "Nota registrada para o ciclo.";
+    state.mode === "free"
+      ? "Atividade concluída no Modo Livre (sem avaliação de ciclo)."
+      : "Nota registrada para a média ponderada do ciclo.";
   switchView("viewResult");
 }
 
@@ -1573,7 +1811,6 @@ function buildDrillMechanic(q, modeType, idx) {
     };
   }
 
-  // wordbank: monta a frase-chave por fichas
   const tokens = correctText
     .replace(/[.;]/g, "")
     .split(/\s+/)
@@ -1584,7 +1821,6 @@ function buildDrillMechanic(q, modeType, idx) {
     0,
     Math.min(6, targetTokens.length + 2),
   );
-
   return {
     mechanic: "wordbank",
     badge: "Banco de Palavras",
@@ -1595,7 +1831,7 @@ function buildDrillMechanic(q, modeType, idx) {
 }
 
 function startDrillSession(type) {
-  const allPool = getAllQuestions();
+  const allPool = curateOfficeQuestionPool(getAllQuestions());
   if (!allPool.length) return showToast("Sem questões ativas no banco.");
 
   const count = Math.min(allPool.length, APP_RULES.phaseQuestionCount);
@@ -1609,9 +1845,7 @@ function startDrillSession(type) {
     drill: buildDrillMechanic(q, type, idx),
   }));
 
-  if (items.length < count) {
-    recentDrillSessionKeys.clear();
-  }
+  if (items.length < count) recentDrillSessionKeys.clear();
 
   drillSession = {
     type,
@@ -1622,7 +1856,6 @@ function startDrillSession(type) {
     answers: {},
     pickedTokens: {},
   };
-
   document.getElementById("drillMenu")?.classList.add("hidden");
   document.getElementById("drillArena")?.classList.remove("hidden");
   renderDrillQuestion();
@@ -1671,24 +1904,10 @@ function renderDrillQuestion() {
     bodyHtml = `
       <div class="space-y-3">
         <div class="surface-tile min-h-[52px] flex flex-wrap gap-2 items-center">
-          ${
-            selectedArr.length
-              ? selectedArr
-                  .map(
-                    (tok, tIdx) =>
-                      `<button type="button" data-rem-tok="${tIdx}" class="spec-pill" ${isAnswered ? "disabled" : ""}>${tok} ✕</button>`,
-                  )
-                  .join("")
-              : `<span class="text-xs text-stone-500">Toque nas fichas abaixo para montar o critério.</span>`
-          }
+          ${selectedArr.length ? selectedArr.map((tok, tIdx) => `<button type="button" data-rem-tok="${tIdx}" class="spec-pill" ${isAnswered ? "disabled" : ""}>${tok} ✕</button>`).join("") : `<span class="text-xs text-stone-500">Toque nas fichas abaixo para montar o critério.</span>`}
         </div>
         <div class="flex flex-wrap gap-2">
-          ${mechanic.bankTokens
-            .map(
-              (tok) =>
-                `<button type="button" data-add-tok="${encodeURIComponent(tok)}" class="setting-chip text-xs" ${isAnswered || noLivesLeft ? "disabled" : ""}>${tok}</button>`,
-            )
-            .join("")}
+          ${mechanic.bankTokens.map((tok) => `<button type="button" data-add-tok="${encodeURIComponent(tok)}" class="setting-chip text-xs" ${isAnswered || noLivesLeft ? "disabled" : ""}>${tok}</button>`).join("")}
         </div>
         <div class="flex gap-2">
           <button type="button" id="btnCheckWordbank" class="btn-secondary text-xs" ${isAnswered || noLivesLeft || !selectedArr.length ? "disabled" : ""}>Validar Montagem</button>
@@ -1706,11 +1925,7 @@ function renderDrillQuestion() {
       </div>
       <p class="font-medium text-stone-950 text-sm sm:text-base leading-relaxed">${cleanDisplayText(mechanic.prompt)}</p>
       ${bodyHtml}
-      ${
-        isAnswered
-          ? `<div class="surface-tile ${saved === true ? "border-emerald-600/40" : "border-rose-500/40"} text-xs sm:text-sm">${saved === true ? "✅ Acertou" : "❌ Errou (-1 vida)"} — ${cleanDisplayText(q.summary?.rule || q.hint)}</div>`
-          : ""
-      }
+      ${isAnswered ? `<div class="surface-tile ${saved === true ? "border-emerald-600/40" : "border-rose-500/40"} text-xs sm:text-sm">${saved === true ? "✅ Acertou" : "❌ Errou (-1 vida)"} — ${cleanDisplayText(q.summary?.rule || q.hint)}</div>` : ""}
       <div class="flex items-center justify-between pt-2">
         <button type="button" id="btnDrillPrev" class="btn-ghost text-xs" ${idx === 0 ? "disabled" : ""}>‹ Anterior</button>
         <button type="button" id="btnDrillNext" class="btn-primary text-sm" ${!isAnswered ? "disabled" : ""}>${idx + 1 < total ? "Próxima →" : "Concluir Treino"}</button>
@@ -1746,52 +1961,49 @@ function renderDrillQuestion() {
     arena.classList.add("hidden");
     document.getElementById("drillMenu").classList.remove("hidden");
   };
-
   arena.querySelectorAll("[data-tf]").forEach((btn) => {
-    btn.onclick = () => {
-      const val = btn.dataset.tf === "true";
-      recordDrillResult(val === mechanic.answerBool, val);
-    };
+    btn.onclick = () =>
+      recordDrillResult(
+        (btn.dataset.tf === "true") === mechanic.answerBool,
+        btn.dataset.tf === "true",
+      );
   });
-
   arena.querySelectorAll("[data-gap]").forEach((btn) => {
     btn.onclick = () => {
       const val = decodeURIComponent(btn.dataset.gap);
       recordDrillResult(val === mechanic.answerText, val);
     };
   });
-
   arena.querySelectorAll("[data-add-tok]").forEach((btn) => {
     btn.onclick = () => {
-      const tok = decodeURIComponent(btn.dataset.addTok);
-      pickedTokens[idx] = [...(pickedTokens[idx] || []), tok];
+      pickedTokens[idx] = [
+        ...(pickedTokens[idx] || []),
+        decodeURIComponent(btn.dataset.addTok),
+      ];
       renderDrillQuestion();
     };
   });
-
   arena.querySelectorAll("[data-rem-tok]").forEach((btn) => {
     btn.onclick = () => {
-      const remIdx = Number(btn.dataset.remTok);
       pickedTokens[idx] = (pickedTokens[idx] || []).filter(
-        (_, i) => i !== remIdx,
+        (_, i) => i !== Number(btn.dataset.remTok),
       );
       renderDrillQuestion();
     };
   });
-
   arena.querySelector("#btnClearWordbank")?.addEventListener("click", () => {
     pickedTokens[idx] = [];
     renderDrillQuestion();
   });
-
   arena.querySelector("#btnCheckWordbank")?.addEventListener("click", () => {
     const chosen = (pickedTokens[idx] || []).map((t) => t.toLowerCase());
     const expected = (mechanic.targetTokens || []).map((t) => t.toLowerCase());
-    const hits = expected.filter((t) => chosen.includes(t)).length;
-    const ok = hits >= Math.max(1, Math.ceil(expected.length * 0.6));
-    recordDrillResult(ok, ok);
+    recordDrillResult(
+      expected.filter((t) => chosen.includes(t)).length >=
+        Math.max(1, Math.ceil(expected.length * 0.6)),
+      true,
+    );
   });
-
   arena.querySelector("#btnDrillPrev").onclick = () => {
     if (drillSession.idx > 0) {
       drillSession.idx -= 1;
@@ -1806,13 +2018,16 @@ function renderDrillQuestion() {
       const pct = Math.round((drillSession.correct / total) * 100);
       applyXpWithGuards(
         drillSession.correct * 15 + (pct >= APP_RULES.trailPassPct ? 20 : 5),
-        { source: "drill" },
+        {
+          source: "drill",
+        },
       );
       state.bestDrillPct = Math.max(state.bestDrillPct || 0, pct);
       state.cycleScores.drill = pct;
       if (state.mode === "trail") state.cycleActivities.drill = true;
       await persistState();
       updateHud();
+      renderPhaseMap();
       arena.classList.add("hidden");
       document.getElementById("drillMenu").classList.remove("hidden");
       showToast(`Treino concluído: ${pct}%.`);
@@ -1829,32 +2044,93 @@ function renderProject() {
     container.innerHTML = `<div class="atelier-card p-6 sm:p-8"><h2 class="font-serif text-2xl font-bold">🗂️ Modo Projeto — Aguardando Base</h2></div>`;
     return;
   }
+
+  state.completedProjects = state.completedProjects || [];
+  state.projectResults = state.projectResults || {};
+
   if (activeProjectIdx >= projects.length) activeProjectIdx = 0;
   const proj = projects[activeProjectIdx];
   const deliveryKey = `${proj.id}_c${cycleNum}`;
   const savedResult = state.projectResults[deliveryKey] || null;
   const alreadyDelivered =
     state.completedProjects.includes(deliveryKey) || Boolean(savedResult);
+  const checklist = Array.isArray(proj.checklist) ? proj.checklist : [];
   const deliveredCount = projects.filter((p) =>
     state.completedProjects.includes(`${p.id}_c${cycleNum}`),
   ).length;
 
+  const debitField =
+    Array.isArray(proj.debitOptions) && proj.debitOptions.length
+      ? `<select id="projDebitAccount" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""}>
+          <option value="">Selecione a conta a Débito...</option>
+          ${proj.debitOptions.map((opt) => `<option value="${opt}" ${savedResult?.debit_account === opt ? "selected" : ""}>${opt}</option>`).join("")}
+        </select>`
+      : `<input id="projDebitAccount" type="text" placeholder="Conta a Débito" value="${savedResult?.debit_account || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />`;
+
+  const creditField =
+    Array.isArray(proj.creditOptions) && proj.creditOptions.length
+      ? `<select id="projCreditAccount" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""}>
+          <option value="">Selecione a conta a Crédito...</option>
+          ${proj.creditOptions.map((opt) => `<option value="${opt}" ${savedResult?.credit_account === opt ? "selected" : ""}>${opt}</option>`).join("")}
+        </select>`
+      : `<input id="projCreditAccount" type="text" placeholder="Conta a Crédito" value="${savedResult?.credit_account || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />`;
+
   container.innerHTML = `
     <div class="atelier-card p-6 sm:p-8 space-y-5" data-spotlight>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-serif text-2xl font-bold">🗂️ Modo Projeto — ${proj.client || proj.title}</h2>
-        <span class="count-pill">Entregues: ${deliveredCount}/${projects.length}</span>
+        <div>
+          <span class="spec-pill">${proj.roleContext || "Escritório"} • Ciclo ${cycleNum}</span>
+          <h2 class="font-serif text-2xl font-bold mt-2">🗂️ Modo Projeto — ${proj.client || proj.title}</h2>
+        </div>
+        <span class="count-pill">Entregues: ${deliveredCount}/${projects.length} • Peso 20%</span>
       </div>
       <div class="flex flex-wrap gap-2">
-        ${projects.map((item, i) => `<button type="button" data-proj-tab="${i}" class="setting-chip ${i === activeProjectIdx ? "active" : ""}">Caso ${i + 1}</button>`).join("")}
+        ${projects
+          .map((item, i) => {
+            const res = state.projectResults[`${item.id}_c${cycleNum}`];
+            const badge = res ? (res.goal_achieved ? "✅" : "⚠️") : "📁";
+            return `<button type="button" data-proj-tab="${i}" class="setting-chip ${i === activeProjectIdx ? "active" : ""}">${badge} Caso ${i + 1}</button>`;
+          })
+          .join("")}
       </div>
-      <p class="text-sm text-stone-800">${proj.brief}</p>
+      <div class="surface-tile space-y-2">
+        <div class="text-xs font-mono uppercase text-amber-700 font-bold">${proj.title} • ${proj.normHint || ""}</div>
+        <p class="text-sm text-stone-800 leading-relaxed">${proj.brief}</p>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <input id="projDebitAccount" type="text" placeholder="Conta a Débito" value="${savedResult?.debit_account || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />
-        <input id="projCreditAccount" type="text" placeholder="Conta a Crédito" value="${savedResult?.credit_account || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />
-        <input id="projAmount" type="text" placeholder="Valor Auditado" value="${savedResult?.amount_text || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />
+        ${debitField}
+        ${creditField}
+        <input id="projAmount" type="text" placeholder="Valor Auditado (ex.: 80.000,00)" value="${savedResult?.amount_text || ""}" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-sm" ${alreadyDelivered ? "disabled" : ""} />
       </div>
-      <button type="button" id="btnCompleteProjectDemo" class="btn-primary" ${alreadyDelivered ? "disabled" : ""}>${alreadyDelivered ? "Avaliado" : "Entregar Parecer"}</button>
+      ${
+        checklist.length
+          ? `<div class="space-y-2">${checklist
+              .map(
+                (txt, idx) => `
+                  <label class="flex items-center gap-2 text-xs sm:text-sm text-stone-700 cursor-pointer">
+                    <input type="checkbox" class="proj-chk rounded accent-emerald-700" data-chk="${idx}" ${alreadyDelivered ? "checked disabled" : ""} />
+                    <span>${txt}</span>
+                  </label>
+                `,
+              )
+              .join("")}</div>`
+          : ""
+      }
+      ${
+        savedResult
+          ? `<div class="surface-tile ${savedResult.goal_achieved ? "border-emerald-600/50" : "border-rose-500/50"} space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-sm ${savedResult.goal_achieved ? "text-emerald-800" : "text-rose-700"}">${savedResult.goal_achieved ? "🏆 Resultado Alcançado" : "❌ Resultado Não Alcançado"} — ${savedResult.verdict_label || "Avaliado"}</span>
+                <span class="font-mono text-xs font-bold">Nota: ${savedResult.score_pct}%</span>
+              </div>
+              <p class="text-sm text-stone-700">${savedResult.feedback_rendered || ""}</p>
+            </div>`
+          : ""
+      }
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs font-mono text-stone-600">Média do Modo Projeto no ciclo: <strong>${state.cycleScores?.project ?? 0}%</strong></span>
+        <button type="button" id="btnCompleteProjectDemo" class="btn-primary ${alreadyDelivered ? "opacity-60 cursor-not-allowed" : ""}" ${alreadyDelivered ? "disabled" : ""}>${alreadyDelivered ? "Avaliado" : "Entregar Parecer & Partida Dobrada"}</button>
+      </div>
     </div>
   `;
 
@@ -1875,6 +2151,9 @@ function renderProject() {
       document.getElementById("projCreditAccount")?.value || ""
     ).trim();
     const amount = (document.getElementById("projAmount")?.value || "").trim();
+    const checks = Array.from(container.querySelectorAll(".proj-chk"));
+    const checkedCount = checks.filter((c) => c.checked).length;
+
     if (!debit || !credit || !amount)
       return showToast("Preencha Débito, Crédito e Valor.");
 
@@ -1887,17 +2166,59 @@ function renderProject() {
             debit_account: debit,
             credit_account: credit,
             amount_text: amount,
+            checked_items: checkedCount,
+            total_items: checklist.length,
           })
         : null;
-    const score = Number(rpcRes?.score_pct ?? 80);
+
+    let score = Number(rpcRes?.score_pct);
+    let achieved = Boolean(rpcRes?.goal_achieved);
+    let verdictLabel = rpcRes?.verdict_label;
+    let feedback = rpcRes?.feedback_rendered;
+
+    if (!rpcRes) {
+      score = 40;
+      if (
+        proj.expectedDebit &&
+        debit.toLowerCase().includes(proj.expectedDebit.toLowerCase())
+      )
+        score += 20;
+      if (
+        proj.expectedCredit &&
+        credit.toLowerCase().includes(proj.expectedCredit.toLowerCase())
+      )
+        score += 15;
+      const num = Number(
+        String(amount)
+          .replace(/[^\d,.-]/g, "")
+          .replace(",", "."),
+      );
+      if (!Number.isNaN(num) && num >= proj.amountMin && num <= proj.amountMax)
+        score += 10;
+      if (checklist.length)
+        score += Math.round((checkedCount / checklist.length) * 15);
+      achieved = score >= (proj.targetScorePct || 75);
+      verdictLabel = achieved ? "Meta Alcançada" : "Abaixo da Meta do Case";
+      feedback = achieved
+        ? proj.rubric?.achieved ||
+          "Resultado alcançado conforme a norma aplicável."
+        : proj.rubric?.missed ||
+          "Resultado não alcançado: revise partida dobrada, valor e checklist.";
+    }
+
     state.projectResults[deliveryKey] = {
       debit_account: debit,
       credit_account: credit,
       amount_text: amount,
       score_pct: score,
+      goal_achieved: achieved,
+      verdict_label: verdictLabel,
+      feedback_rendered: feedback,
     };
-    if (!state.completedProjects.includes(deliveryKey))
+
+    if (!state.completedProjects.includes(deliveryKey)) {
       state.completedProjects.push(deliveryKey);
+    }
 
     const resultsCycle = projects
       .map((p) => state.projectResults[`${p.id}_c${cycleNum}`])
@@ -1906,34 +2227,42 @@ function renderProject() {
       resultsCycle.reduce((acc, r) => acc + Number(r.score_pct || 0), 0) /
         resultsCycle.length,
     );
+
     state.bestProjectPct = Math.max(state.bestProjectPct || 0, avg);
     state.cycleScores.project = avg;
-    if (resultsCycle.length >= projects.length && state.mode === "trail")
+    if (resultsCycle.length >= projects.length && state.mode === "trail") {
       state.cycleActivities.project = true;
+    }
+
     await persistState();
     updateHud();
+    renderPhaseMap();
     renderProject();
   };
 }
 
 function renderSimulado() {
-  const pool = getAllQuestions();
+  const pool = curateOfficeQuestionPool(getAllQuestions());
   document.getElementById("simuladoContainer").innerHTML = `
     <div class="atelier-card p-6 sm:p-8 space-y-4" data-spotlight>
-      <h2 class="font-serif text-2xl font-bold">🎯 Simulado CRC</h2>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-serif text-2xl font-bold">🎯 Simulado CRC</h2>
+        <span class="spec-pill">Corte ${APP_RULES.simuladoPassPct}% • Meta ${APP_RULES.simuladoTargetPct}% • Embaralhado</span>
+      </div>
+      <p class="text-sm text-stone-600">Questões disponíveis: <strong>${pool.length}</strong>.</p>
       <div class="flex flex-wrap gap-2">
-        <button type="button" data-sim-size="50" class="btn-primary">Completo (${pool.length || 50})</button>
+        <button type="button" data-sim-size="50" class="btn-primary">Iniciar Simulado Completo (50)</button>
         <button type="button" data-sim-size="25" class="btn-secondary">Médio (25)</button>
         <button type="button" data-sim-size="10" class="btn-secondary">Curto (10)</button>
       </div>
     </div>
   `;
+
   document.querySelectorAll("[data-sim-size]").forEach((btn) => {
     btn.onclick = () => {
-      const size = Math.min(
-        Number(btn.dataset.simSize) || pool.length,
-        pool.length,
-      );
+      if (!pool.length) return showToast("Sem questões ativas.");
+      const requested = Number(btn.dataset.simSize) || 50;
+      const size = Math.min(requested, pool.length);
       quizSession = {
         subjectId: null,
         isSimulado: true,
@@ -1951,17 +2280,15 @@ function renderSimulado() {
 }
 
 function renderLibrary() {
+  const allQ = curateOfficeQuestionPool(getAllQuestions());
   const tabs = document.getElementById("libraryTabs");
   const content = document.getElementById("libraryContent");
   if (!tabs || !content) return;
 
   const edition = Math.max(1, Number(state?.handoutEdition) || 1);
-  const stampEl = document.getElementById("libraryUpdatedAt");
-  if (stampEl) {
-    stampEl.textContent = state?.handoutUpdatedAt
-      ? `Ed. #${edition} • ${new Date(state.handoutUpdatedAt).toLocaleTimeString("pt-BR")}`
-      : `Ed. #${edition} • Base inicial`;
-  }
+  const stampText = state?.handoutUpdatedAt
+    ? new Date(state.handoutUpdatedAt).toLocaleString("pt-BR")
+    : "Base inicial";
 
   tabs.innerHTML = [
     `<button type="button" data-lib="all" class="setting-chip ${activeLibrarySubject === "all" ? "active" : ""}">Visão Geral</button>`,
@@ -1970,6 +2297,7 @@ function renderLibrary() {
         `<button type="button" data-lib="${s.id}" class="setting-chip ${activeLibrarySubject === s.id ? "active" : ""}">${s.icon} ${s.name}</button>`,
     ),
   ].join("");
+
   tabs.querySelectorAll("[data-lib]").forEach((btn) => {
     btn.onclick = () => {
       activeLibrarySubject = btn.dataset.lib;
@@ -1997,49 +2325,292 @@ function renderLibrary() {
             .map((c) => ({ ...c, icon: sub.icon }));
         })();
 
-  content.innerHTML = baseCards
-    .map(
-      (card) => `
-      <article class="atelier-card p-5 space-y-2.5" data-spotlight>
-        <div class="flex items-center justify-between gap-2 text-xs font-mono">
-          <span class="spec-pill">${card.icon} ${card.tag}</span>
-          <span class="count-pill">${card.incidence}</span>
-        </div>
-        <h3 class="font-serif text-base font-bold text-stone-950">${card.title}</h3>
-        <p class="text-xs text-stone-700 leading-relaxed"><strong>Essência:</strong> ${card.rule}</p>
-        <p class="text-xs text-rose-800 leading-relaxed"><strong>Pegadinha:</strong> ${card.trap}</p>
-      </article>
-    `,
-    )
-    .join("");
+  const banner = `
+    <div class="col-span-full surface-tile flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <span>Apostila Conceitual • <strong>Edição #${edition}</strong> • Atualizada: <strong>${stampText}</strong></span>
+      <span>Banco ativo: <strong>${allQ.length}/${APP_RULES.bankTargetCount}</strong> • 9 cards por tela</span>
+    </div>
+  `;
+
+  content.innerHTML =
+    banner +
+    baseCards
+      .map(
+        (card) => `
+          <article class="atelier-card p-5 space-y-2.5" data-spotlight>
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <span class="spec-pill">${card.icon} ${card.tag}</span>
+              <span class="count-pill">${card.incidence}</span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-stone-950">${card.title}</h3>
+            <p class="text-xs text-stone-700 leading-relaxed"><strong>Essência:</strong> ${card.rule}</p>
+            <p class="text-xs text-rose-800 leading-relaxed"><strong>Pegadinha:</strong> ${card.trap}</p>
+          </article>
+        `,
+      )
+      .join("");
 }
 
 function renderReview() {
   const el = document.getElementById("reviewList");
   if (!el) return;
-  el.innerHTML = state.reviewList.length
-    ? state.reviewList
-        .map(
-          (item, idx) =>
-            `<div class="atelier-card p-5 space-y-2"><p class="text-sm font-medium">${cleanDisplayText(item.text)}</p><button type="button" data-resolve="${idx}" class="btn-secondary text-xs">Marcar como revisado (+10 XP)</button></div>`,
-        )
-        .join("")
-    : `<div class="surface-tile text-sm text-stone-600">Nenhuma falha pendente.</div>`;
+  if (!state.reviewList.length) {
+    el.innerHTML = `<div class="surface-tile text-sm text-stone-600">Nenhuma falha pendente no Caderno de Erros.</div>`;
+    return;
+  }
+  el.innerHTML = state.reviewList
+    .map(
+      (item, idx) => `
+        <div class="atelier-card p-5 space-y-3" data-spotlight>
+          <div class="text-xs font-mono text-rose-700">Revisão #${idx + 1} • ${item.subjectId}</div>
+          <p class="text-sm font-medium">${cleanDisplayText(item.text)}</p>
+          <p class="text-xs text-stone-600">${cleanDisplayText(item.explanation || "")}</p>
+          <button type="button" data-resolve="${idx}" class="btn-secondary text-xs">Marcar como revisado (+10 XP)</button>
+        </div>
+      `,
+    )
+    .join("");
+
+  el.querySelectorAll("[data-resolve]").forEach((btn) => {
+    btn.onclick = async () => {
+      state.reviewList.splice(Number(btn.dataset.resolve), 1);
+      const bonus = applyXpWithGuards(10, { cap: 10, source: "review_fix" });
+      await persistState();
+      updateHud();
+      renderReview();
+      showToast(`Erro corrigido (+${bonus.earned} XP).`);
+    };
+  });
 }
 
 function renderMetrics() {
   const el = document.getElementById("metricsContainer");
   if (!el) return;
-  el.innerHTML = `<div class="atelier-card p-6 sm:p-8"><h2 class="font-serif text-2xl font-bold">📊 XP: ${state.xp} • Banco: ${getAllQuestions().length}/${APP_RULES.bankTargetCount}</h2></div>`;
+  const bySub = Object.entries(state.bestCasePct || {});
+  const allQ = curateOfficeQuestionPool(getAllQuestions());
+  el.innerHTML = `
+    <div class="atelier-card p-6 sm:p-8 space-y-5" data-spotlight>
+      <h2 class="font-serif text-2xl font-bold">📊 XP: ${state.xp} • Banco: ${allQ.length}/${APP_RULES.bankTargetCount}</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="surface-tile"><div class="text-xs font-mono text-stone-500">XP Total</div><div class="text-xl font-bold font-mono">${state.xp}</div></div>
+        <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Melhor Treino</div><div class="text-xl font-bold font-mono">${state.bestDrillPct || 0}%</div></div>
+        <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Melhor Projeto</div><div class="text-xl font-bold font-mono">${state.bestProjectPct || 0}%</div></div>
+        <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Melhor Simulado</div><div class="text-xl font-bold font-mono">${state.bestSimuladoPct || 0}%</div></div>
+      </div>
+      <div class="space-y-2">
+        ${
+          bySub.length
+            ? bySub
+                .map(
+                  ([sub, pct]) =>
+                    `<div class="surface-tile flex justify-between text-sm"><span class="font-semibold">${sub}</span><span class="font-mono">${pct}%</span></div>`,
+                )
+                .join("")
+            : `<div class="surface-tile text-sm text-stone-600">Sem casos concluídos ainda.</div>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function computeVerdictFromScore(pct) {
+  if (pct < APP_RULES.scoreBands.dismissedMax)
+    return {
+      code: "dismissed",
+      label: "Demitido",
+      delta: 0,
+      bandIdx: 0,
+      cls: "band-active-dismissed",
+    };
+  if (pct < APP_RULES.scoreBands.retainedMax)
+    return {
+      code: "retained",
+      label: "Mantém no cargo",
+      delta: 0,
+      bandIdx: 1,
+      cls: "band-active-retained",
+    };
+  if (pct < APP_RULES.scoreBands.promoted1Max)
+    return {
+      code: "promoted_1",
+      label: "Promovido (+1 nível)",
+      delta: 1,
+      bandIdx: 2,
+      cls: "band-active-promoted",
+    };
+  if (pct < APP_RULES.scoreBands.promoted2Max)
+    return {
+      code: "promoted_2",
+      label: "Promovido (+2 níveis)",
+      delta: 2,
+      bandIdx: 3,
+      cls: "band-active-promoted",
+    };
+  return {
+    code: "promoted_3",
+    label: "Promovido (+3 níveis)",
+    delta: 3,
+    bandIdx: 4,
+    cls: "band-active-gold",
+  };
 }
 
 async function renderEvaluation() {
   const el = document.getElementById("evaluationContainer");
   if (!el) return;
-  const done = APP_RULES.cycleActivities.filter(
-    (k) => state.cycleActivities?.[k],
-  ).length;
-  el.innerHTML = `<div class="atelier-card p-6 sm:p-8 space-y-3"><h2 class="font-serif text-2xl font-bold">Avaliação do Ciclo (${done}/4)</h2><p class="text-sm text-stone-600">Conclua as 4 atividades para consolidar a média ponderada.</p></div>`;
+
+  if (state.mode === "free") {
+    el.innerHTML = `<div class="atelier-card p-6 sm:p-8 space-y-3"><h2 class="font-serif text-2xl font-bold">Avaliação indisponível no Modo Livre</h2><p class="text-sm text-stone-600">Troque para Modo Trilha para consolidar a média ponderada do ciclo.</p></div>`;
+    return;
+  }
+
+  const acts = state.cycleActivities || {};
+  const scores = state.cycleScores || {};
+  const doneCount = APP_RULES.cycleActivities.filter((k) => acts[k]).length;
+  updateEvaluationBadge();
+
+  if (state.gameStatus === "gameover") {
+    el.innerHTML = `<div class="atelier-card p-6 sm:p-8 space-y-4 border-rose-500/50"><span class="count-pill">GAME OVER</span><h2 class="font-serif text-2xl font-bold text-rose-700">Vidas esgotadas</h2><button type="button" id="btnGameOverRestart" class="btn-primary">Reiniciar Carreira (Estagiário)</button></div>`;
+    document
+      .getElementById("btnGameOverRestart")
+      ?.addEventListener("click", () =>
+        resetCareerToStart("Nova carreira iniciada como Estagiário."),
+      );
+    return;
+  }
+
+  if (
+    state.gameStatus === "victory" ||
+    (state.roleIndex ?? 0) >= APP_ROLES.length - 1
+  ) {
+    state.gameStatus = "victory";
+    await persistState();
+    el.innerHTML = `<div class="atelier-card p-6 sm:p-8 space-y-4 border-amber-500/60"><span class="count-pill">VITÓRIA</span><h2 class="font-serif text-2xl font-bold text-emerald-800">Diretor / Sócio alcançado!</h2><button type="button" id="btnVictoryNewCareer" class="btn-primary">Iniciar Nova Carreira</button></div>`;
+    document
+      .getElementById("btnVictoryNewCareer")
+      ?.addEventListener("click", () =>
+        resetCareerToStart("Nova carreira iniciada do zero."),
+      );
+    return;
+  }
+
+  if (doneCount < 4) {
+    el.innerHTML = `
+      <div class="atelier-card p-6 sm:p-8 space-y-4">
+        <h2 class="font-serif text-2xl font-bold">Avaliação do Ciclo (${doneCount}/4)</h2>
+        <p class="text-sm text-stone-600">Conclua as 4 atividades para consolidar a média ponderada.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+          <div class="surface-tile">${acts.case ? "✅" : "⏳"} Escritório (25%)</div>
+          <div class="surface-tile">${acts.drill ? "✅" : "⏳"} Treino Rápido (15%)</div>
+          <div class="surface-tile">${acts.project ? "✅" : "⏳"} Modo Projeto (20%)</div>
+          <div class="surface-tile">${acts.simulado ? "✅" : "⏳"} Simulado CRC (40%)</div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const cycleNum = state.cycleNum || 1;
+  const w = APP_RULES.moduleWeights;
+  const weightedPct = Number(
+    (
+      (scores.case ?? 0) * w.case +
+      (scores.drill ?? 0) * w.drill +
+      (scores.project ?? 0) * w.project +
+      (scores.simulado ?? 0) * w.simulado
+    ).toFixed(1),
+  );
+  const rpcEval =
+    typeof avaliarCicloLake === "function"
+      ? await avaliarCicloLake(currentUserId, cycleNum)
+      : null;
+  const scorePct = Number(rpcEval?.weighted_score_pct ?? weightedPct);
+  const verdict = computeVerdictFromScore(scorePct);
+
+  const prevRoleIdx = Math.min(
+    APP_ROLES.length - 1,
+    Math.max(0, Number(state.roleIndex ?? 0)),
+  );
+  state.evaluatedCycles = state.evaluatedCycles || [];
+  if (!state.evaluatedCycles.includes(cycleNum)) {
+    state.evaluatedCycles.push(cycleNum);
+    if (verdict.code === "dismissed") {
+      state.warnings = (state.warnings || 0) + 1;
+      if (state.warnings >= APP_RULES.maxWarnings)
+        state.gameStatus = "gameover";
+    } else if (verdict.delta > 0) {
+      state.roleIndex = Math.min(
+        APP_ROLES.length - 1,
+        prevRoleIdx + verdict.delta,
+      );
+      state.lastRoleIndex = state.roleIndex;
+      if (state.roleIndex >= APP_ROLES.length - 1) state.gameStatus = "victory";
+    }
+    await persistState();
+    updateHud();
+  }
+
+  const nextRoleName =
+    APP_ROLES[Math.min(APP_ROLES.length - 1, state.roleIndex ?? prevRoleIdx)]
+      .name;
+  const remainingLives = Math.max(
+    0,
+    APP_RULES.maxWarnings - (state.warnings || 0),
+  );
+  const isGameOver = state.gameStatus === "gameover";
+
+  el.innerHTML = `
+    <div class="atelier-card p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="spec-pill">Ciclo ${cycleNum} • Vidas: ${remainingLives}/${APP_RULES.maxWarnings} ❤️</span>
+        <span class="count-pill">${isGameOver ? "Game Over" : verdict.label}</span>
+      </div>
+      <h2 class="font-serif text-2xl font-bold">Parecer de Desempenho</h2>
+      <div class="eval-band-bar">
+        <span class="${verdict.bandIdx === 0 ? verdict.cls : ""}"></span>
+        <span class="${verdict.bandIdx === 1 ? verdict.cls : ""}"></span>
+        <span class="${verdict.bandIdx === 2 ? verdict.cls : ""}"></span>
+        <span class="${verdict.bandIdx === 3 ? verdict.cls : ""}"></span>
+        <span class="${verdict.bandIdx === 4 ? verdict.cls : ""}"></span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Média Ponderada</div><div class="text-xl font-bold font-mono">${scorePct}%</div></div>
+        <div class="surface-tile"><div class="text-xs font-mono text-stone-500">Transição de Cargo</div><div class="text-sm font-bold">${APP_ROLES[prevRoleIdx].name} → ${nextRoleName}</div></div>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="btnNextCycleAction" class="btn-primary">${isGameOver ? "Reiniciar Carreira (Estagiário)" : `Iniciar Ciclo ${cycleNum + 1}`}</button>
+      </div>
+    </div>
+  `;
+
+  document
+    .getElementById("btnNextCycleAction")
+    ?.addEventListener("click", async () => {
+      if (isGameOver) {
+        await resetCareerToStart("Carreira reiniciada como Estagiário.");
+        return;
+      }
+      state.cycleNum = cycleNum + 1;
+      state.sessionId = safeUuid();
+      state.cycleActivities = {
+        case: false,
+        drill: false,
+        project: false,
+        simulado: false,
+      };
+      state.cycleScores = {
+        case: null,
+        drill: null,
+        project: null,
+        simulado: null,
+      };
+      state.cycleAttempts = [];
+      activeProjectIdx = 0;
+      await persistState();
+      updateHud();
+      renderHome();
+      switchView("viewHome", "tabEscritorio");
+    });
 }
 
 function bindEvents() {
@@ -2058,9 +2629,7 @@ function bindEvents() {
     const code = document.getElementById("generatedIdText")?.textContent || "";
     try {
       await navigator.clipboard?.writeText(code);
-    } catch {
-      // Ignora bloqueio de clipboard
-    }
+    } catch {}
     showToast("ID copiado.");
   });
   on("btnAuthLoginId", async () => {
@@ -2087,6 +2656,21 @@ function bindEvents() {
   on("btnResetProgress", async () => {
     await resetCareerToStart("Progresso reiniciado.");
     document.getElementById("settingsModal")?.classList.add("hidden");
+  });
+
+  on("btnToggleSidebar", () => {
+    const collapsed =
+      document.getElementById("appSidebar")?.dataset.collapsed === "true";
+    setSidebarCollapsed(!collapsed);
+  });
+  on("btnMobileMenu", () => {
+    document.getElementById("appSidebar")?.classList.remove("hidden");
+    setSidebarCollapsed(false);
+  });
+  on("sidebarBackdrop", () => setSidebarCollapsed(true));
+  on("btnHomeBrand", () => {
+    renderHome();
+    switchView("viewHome", "tabEscritorio");
   });
 
   on("tabEscritorio", () => {
@@ -2134,6 +2718,14 @@ function bindEvents() {
     else renderHome();
     switchView(libraryReturnView, libraryReturnTab);
   });
+  on("btnEvaluationBack", () => {
+    renderHome();
+    switchView("viewHome", "tabEscritorio");
+  });
+  on("btnReviewBack", () => {
+    renderHome();
+    switchView("viewHome", "tabEscritorio");
+  });
 
   on("btnBriefingBack", () => switchView("viewHome", "tabEscritorio"));
   on("btnBriefingLibrary", () => {
@@ -2157,6 +2749,30 @@ function bindEvents() {
       renderQuizQuestion();
     } else await finishQuiz();
   });
+  on("btnPower5050", () => {
+    if (!quizSession || quizSession.used5050 || quizSession.isSimulado) return;
+    quizSession.used5050 = true;
+    const q = quizSession.questions[quizSession.index];
+    let removed = 0;
+    document.querySelectorAll("#quizOptions .option-btn").forEach((btn, i) => {
+      if (i !== q.answer && removed < 2) {
+        btn.disabled = true;
+        btn.classList.add("opacity-30");
+        removed += 1;
+      }
+    });
+  });
+  on("btnPowerHint", () => {
+    if (!quizSession || quizSession.usedHint || quizSession.isSimulado) return;
+    quizSession.usedHint = true;
+    const q = quizSession.questions[quizSession.index];
+    const box = document.getElementById("quizHintBox");
+    if (box) {
+      box.textContent = q.hint || "Revise o CPC/NBC correspondente.";
+      box.classList.remove("hidden");
+    }
+  });
+
   on("btnResultHome", () => {
     renderHome();
     switchView("viewHome", "tabEscritorio");
@@ -2194,6 +2810,37 @@ function bindEvents() {
     currentUserId = null;
     switchView("viewAuth");
   });
+
+  document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      state.prefs.theme = btn.dataset.themeChoice;
+      applyPrefs();
+      await persistState();
+    });
+  });
+  document.querySelectorAll("[data-font-choice]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      state.prefs.font = btn.dataset.fontChoice;
+      applyPrefs();
+      await persistState();
+    });
+  });
+  document
+    .getElementById("toggleReducedMotion")
+    ?.addEventListener("change", async (e) => {
+      state.prefs.reducedMotion = e.target.checked;
+      applyPrefs();
+      await persistState();
+    });
+
+  document.addEventListener("pointermove", (e) => {
+    if (document.documentElement.dataset.motion === "reduced") return;
+    const card = e.target.closest("[data-spotlight]");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  });
 }
 
 async function initApp() {
@@ -2206,9 +2853,9 @@ async function initApp() {
       ? carregarProjetosNuvem()
       : Promise.resolve([]),
   ]);
-  cloudQuestions = Array.isArray(questions)
-    ? questions.map(normalizeQuestionItem).filter(Boolean)
-    : [];
+  cloudQuestions = curateOfficeQuestionPool(
+    Array.isArray(questions) ? questions : [],
+  );
   cloudProjects = Array.isArray(projects) ? projects : [];
   updateBankBadge();
 
